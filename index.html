@@ -1,456 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Cane Creek Tile Co. — Handmade Ceramic Tile, North Carolina</title>
-        <meta name="description" content="Handmade ceramic art tile made in North Carolina. Arts & Crafts, Art Nouveau and Victorian designs for kitchens, fireplaces and backsplashes.">
-        <meta name="keywords" content="handmade tile, ceramic tile, art tile, Arts and Crafts tile, Art Nouveau tile, Victorian tile, raised line tile, North Carolina tile, fireplace tile, kitchen backsplash tile">
-        <meta name="author" content="Cane Creek Tile Co.">
-        <!-- Open Graph — controls how the site appears when shared on social media -->
-        <meta property="og:title" content="Cane Creek Tile Co. — Handmade Ceramic Tile">
-        <meta property="og:description" content="Handmade ceramic art tile made in North Carolina. Arts & Crafts, Art Nouveau and Victorian designs for kitchens, fireplaces and backsplashes.">
-        <meta property="og:type" content="website">
-        <meta property="og:url" content="https://www.thehandmadetile.com">
-        <!-- Canonical URL — tells Google this is the authoritative version -->
-        <link rel="canonical" href="https://www.thehandmadetile.com">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-        <style>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; } :root { --white: #ffffff; --off: #f8f6f2; --stone: #e8e2d8; --grout: #bdb5a8; --gw: 5px; --ink: #1a1815; --mid: #6b6560; --rule: #d4cec6; --accent: #8b4513; --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Jost', sans-serif; --nav-h: 68px;  /* Single tile size — everything is this square */ --tile: min(38vw, 420px);  /* Hero tile — 1/3 larger */ --hero-tile: min(50.6vw, 560px); } html { scroll-behavior: smooth; } body { font-family: var(--sans); font-weight: 300; color: var(--ink); background: var(--white); overflow-x: hidden; } /* ── NAV ── */nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; z-index: 200; transition: box-shadow 0.3s; } nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.07); } .nav-logo { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; opacity: 0; pointer-events: none; transition: opacity 0.5s; } .nav-logo.visible { opacity: 1; pointer-events: auto; } .nav-logo span { font-weight: 300; color: var(--mid); } .nav-links { display: flex; gap: 40px; list-style: none; } .nav-links a { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); text-decoration: none; transition: color 0.2s; } .nav-links a:hover { color: var(--accent); } .nav-cta { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); background: var(--ink); padding: 10px 22px; text-decoration: none; transition: background 0.2s; } .nav-cta:hover { background: var(--accent); } /* ── HERO SECTION ── */.hero-section { min-height: 100vh; background: var(--white); display: flex; align-items: center; justify-content: center; padding: calc(var(--nav-h) + 40px) 40px 60px; } /* ── UNIVERSAL TILE ── */.tile { position: relative; width: var(--tile); height: var(--tile); overflow: hidden; flex-shrink: 0;  /* Push tile to its own GPU layer — eliminates scroll repaint */ transform: translateZ(0); will-change: transform; } /* Color cycling: animate opacity on colored overlay layers instead of
-   background-color — opacity is GPU-composited, no repaint per frame */.tile-color-base, .tile-color-next { position: absolute; inset: 0; z-index: 1; pointer-events: none; } .tile-color-next { opacity: 0; transition: opacity 1.4s ease; } .tile-color-next.fading { opacity: 1; } /* Glaze edge — simplified to two layers, no inset box-shadow repaint.
-   Use gradient overlays only — composited on GPU, zero repaint */.tile-glaze { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to right,  rgba(0,0,0,0.22) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.22) 100%),
-    linear-gradient(to bottom, rgba(0,0,0,0.22) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.22) 100%);  /* Single lightweight inset highlight — top-left catch light only */ box-shadow: inset 2px 2px 5px rgba(255,255,255,0.5),
-    inset -1px -1px 3px rgba(0,0,0,0.2); transform: translateZ(0); } .tile-light { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,0.16) 0%, transparent 58%); transform: translateZ(0); } /* Drop texture on small screens — not worth the paint cost */@media (min-width: 600px) { .tile-texture {  position: absolute;  inset: 0;  z-index: 4;  pointer-events: none;  background-image: repeating-linear-gradient(0deg, transparent, transparent 35px, rgba(255,255,255,0.03) 35px, rgba(255,255,255,0.03) 36px),
-      repeating-linear-gradient(90deg, transparent, transparent 35px, rgba(255,255,255,0.03) 35px, rgba(255,255,255,0.03) 36px);  transform: translateZ(0); } } /* ── HERO TILE — the company tile ── */.hero-tile { width: var(--hero-tile); height: var(--hero-tile); background: #4a7898; } /* Hero tile content */.hero-tile-content { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14%; text-align: center; } .hero-tile-name { font-family: var(--serif); font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 300; line-height: 1.05; color: var(--white); text-shadow: 0 2px 20px rgba(0,0,0,0.3); margin-bottom: 24px; letter-spacing: -0.01em; } .hero-tile-rule { width: 36px; height: 1px; background: rgba(255,255,255,0.35); margin-bottom: 24px; } .hero-tile-copy { font-family: var(--sans); font-size: clamp(0.88rem, 1.35vw, 1.1rem); font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.8; letter-spacing: 0.015em; } .hero-tile-copy em { font-style: italic; color: rgba(255,255,255,0.8); } /* ── COLLECTION SECTION ── */.collection-section { background: var(--white); padding: 0 80px 60px; } .section-header { padding: 56px 0 20px; display: flex; align-items: center; gap: 20px; } .section-header span { font-size: 0.64rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid); white-space: nowrap; } .section-header-rule { flex: 1; height: 1px; background: var(--rule); } /* ── TILE GRID ── *//* All tiles same size — var(--tile) square */.tile-grid { display: flex; flex-wrap: wrap; gap: var(--gw); background: var(--grout); padding: var(--gw); width: fit-content; } /* Navigation tiles — linking */a.tile { text-decoration: none; cursor: pointer; display: block; transition: background-color 1.4s ease, transform 0.22s ease, box-shadow 0.22s ease; } .tile-hover { position: absolute; inset: 0; z-index: 5; background: rgba(20,18,16,0); transition: background 0.28s ease; } a.tile:hover .tile-hover { background: rgba(20,18,16,0.13); } a.tile:hover { transform: translateY(-2px); box-shadow: 0 14px 44px rgba(0,0,0,0.22); z-index: 10; } /* Tile label + heading — centered like hero */.tile-content { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 22px 26px; background: linear-gradient(to top, rgba(20,18,16,0.55) 0%, rgba(20,18,16,0.25) 50%, rgba(20,18,16,0.1) 100%); } .tile-label { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; justify-content: center; } .tile-label::before { content: none; } .tile-heading { font-family: var(--serif); font-weight: 300; line-height: 1.1; color: var(--white); text-shadow: 0 1px 14px rgba(0,0,0,0.4); font-size: clamp(1.4rem, 2.2vw, 2rem); } .tile-arrow { position: absolute; top: 18px; right: 20px; z-index: 7; font-size: 0.9rem; color: rgba(255,255,255,0.3); transition: all 0.22s; } a.tile:hover .tile-arrow { color: rgba(255,255,255,0.8); transform: translate(2px,-2px); } /* ── ART TILE CYCLER ── */.art-tile { transition: background-color 1.2s ease; } .art-svgs { position: absolute; inset: 0; z-index: 5; } .art-svgs svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s ease; } .art-svgs svg.active { opacity: 1; } /* ── INTRO BAND ── */.intro-band { padding: 88px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; border-bottom: 1px solid var(--rule); } .intro-label { font-size: 0.64rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); margin-bottom: 18px; } .intro-band h2 { font-family: var(--serif); font-size: clamp(1.8rem, 2.8vw, 2.6rem); font-weight: 300; line-height: 1.14; color: var(--ink); margin-bottom: 22px; } .intro-band p { font-size: 0.92rem; line-height: 1.85; color: var(--mid); margin-bottom: 14px; } .link-arrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; transition: gap 0.2s, color 0.2s; } .link-arrow::after { content: '→'; font-size: 1rem; font-weight: 300; } .link-arrow:hover { gap: 16px; color: var(--accent); } /* Sample tile grid — right side of intro */.sample-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gw); background: var(--grout); padding: var(--gw); } .sample-tile { aspect-ratio: 1; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 14px 16px; box-shadow: inset 2px 2px 4px rgba(255,255,255,0.6), inset -2px -2px 4px rgba(0,0,0,0.1); } .sample-tile::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(255,255,255,0.07) 23px, rgba(255,255,255,0.07) 24px), repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(255,255,255,0.07) 23px, rgba(255,255,255,0.07) 24px); } .sample-tile-name { font-family: var(--serif); font-size: 0.78rem; font-style: italic; color: rgba(110,88,66,0.5); position: relative; z-index: 1; } .sample-tile:nth-child(1) { background: #cec0a8; } .sample-tile:nth-child(2) { background: #bcc8b2; } .sample-tile:nth-child(3) { background: #b2bec8; } .sample-tile:nth-child(4) { background: #c8baa8; } /* ── PROCESS ── */.process-section { padding: 96px 80px; background: var(--off); border-bottom: 1px solid var(--rule); } .process-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 60px; align-items: end; } .section-label { font-size: 0.64rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 12px; margin-bottom: 14px; } .section-label::before { content: ''; width: 20px; height: 1px; background: var(--accent); } .process-header h2 { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 3rem); font-weight: 300; line-height: 1.1; color: var(--ink); margin-top: 12px; } .process-header p { font-size: 0.92rem; line-height: 1.85; color: var(--mid); margin-bottom: 16px; } .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gw); background: var(--grout); padding: var(--gw); } .process-step { background: var(--white); padding: 40px 32px 44px; box-shadow: inset 2px 2px 5px rgba(255,255,255,0.9), inset -1px -1px 3px rgba(0,0,0,0.05); } .step-num { font-family: var(--serif); font-size: 2.8rem; font-weight: 300; color: var(--rule); line-height: 1; margin-bottom: 20px; } .step-title { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; } .step-desc { font-size: 0.86rem; line-height: 1.75; color: var(--mid); } /* ── CONTACT ── */.contact-section { background: var(--ink); padding: 96px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; } .contact-copy h2 { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 3rem); font-weight: 300; line-height: 1.1; color: var(--white); margin-bottom: 22px; margin-top: 12px; } .contact-copy p { font-size: 0.92rem; line-height: 1.85; color: rgba(255,255,255,0.48); margin-bottom: 14px; } .contact-detail { font-size: 0.8rem; color: rgba(255,255,255,0.3); line-height: 2.3; margin-top: 32px; } .contact-detail strong { color: rgba(255,255,255,0.58); font-weight: 400; } .contact-form { display: flex; flex-direction: column; gap: 14px; } .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .form-field { display: flex; flex-direction: column; gap: 6px; } .form-field label { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.32); } .form-field input, .form-field select, .form-field textarea { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: var(--white); font-family: var(--sans); font-size: 0.88rem; font-weight: 300; padding: 11px 14px; outline: none; transition: border-color 0.2s; width: 100%; } .form-field input::placeholder, .form-field textarea::placeholder { color: rgba(255,255,255,0.18); } .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: rgba(255,255,255,0.28); } .form-field select option { background: var(--ink); } .form-field textarea { resize: vertical; min-height: 96px; } .form-submit { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); background: var(--white); border: none; padding: 14px 30px; cursor: pointer; transition: background 0.2s; align-self: flex-start; margin-top: 6px; } .form-submit:hover { background: var(--off); } /* ── FOOTER ── */footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.07); padding: 36px 80px; display: flex; align-items: center; justify-content: space-between; } .footer-logo { font-family: var(--serif); font-size: 1rem; color: rgba(255,255,255,0.38); text-decoration: none; } .footer-note { font-size: 0.64rem; color: rgba(255,255,255,0.18); letter-spacing: 0.08em; } .footer-links { display: flex; gap: 28px; list-style: none; } .footer-links a { font-size: 0.64rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.26); text-decoration: none; transition: color 0.2s; } .footer-links a:hover { color: rgba(255,255,255,0.6); } /* ── REVEAL ── */.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; } .reveal.visible { opacity: 1; transform: none; } .rd1 { transition-delay: 0.08s; } .rd2 { transition-delay: 0.16s; } .rd3 { transition-delay: 0.24s; } /* ── RESPONSIVE ── */@media (max-width: 960px) { :root {  --tile: min(44vw, 320px); }  nav {  padding: 0 24px; }  .nav-links {  display: none; }  .collection-section {  padding: 0 28px 48px; }  .intro-band {  grid-template-columns: 1fr;  padding: 56px 28px;  gap: 40px; }  .process-section {  padding: 60px 28px; }  .process-header {  grid-template-columns: 1fr;  gap: 24px; }  .process-steps {  grid-template-columns: 1fr 1fr; }  .contact-section {  grid-template-columns: 1fr;  padding: 60px 28px;  gap: 48px; }  footer {  flex-direction: column;  gap: 18px;  padding: 28px 24px;  text-align: center; }  .footer-links {  flex-wrap: wrap;  justify-content: center; } } @media (max-width: 600px) { :root {  --tile: calc(50vw - 18px); } }</style>
-    </head>
-    <body>
-        <!-- NAV -->
-        <nav id="nav"><a href="/" class="nav-logo" id="navLogo">Cane Creek <span>Tile Co.</span></a>
-            <ul class="nav-links">
-                <li>
-                    <a href="/fireplaces">Fireplaces</a>
-                </li>
-                <li>
-                    <a href="#collection">Art tile</a>
-                </li>
-                <li>
-                    <a href="#process">Field tile</a>
-                </li>
-                <li>
-                    <a href="/about">About</a>
-                </li>
-            </ul><a href="#contact" class="nav-cta">Contact</a>
-        </nav>
-        <!-- ── HERO ── -->
-        <section class="hero-section" id="hero">
-            <div class="tile hero-tile" id="hero-tile">
-                <div class="tile-glaze"></div>
-                <div class="tile-light"></div>
-                <div class="tile-texture"></div>
-                <div class="hero-tile-content">
-                    <div class="hero-tile-name">Cane Creek<br>Tile Co.
-                    </div>
-                    <div class="hero-tile-rule"></div>
-                    <div class="hero-tile-copy">We make tile in Alamance County, North Carolina — which the native people called Aramanche, a place where water flows through blue clay. We make our own clay here at Cane Creek, just not the blue kind.</div>
-                </div>
-            </div>
-        </section>
-        <!-- ── COLLECTION ── -->
-        <div class="collection-section" id="collection">
-            <div class="section-header"><span>The Collection</span>
-                <div class="section-header-rule"></div>
-            </div>
-            <div class="tile-grid">
-                <!-- FIREPLACES --><a href="/fireplaces" class="tile reveal" id="tile-fireplaces"> <div class="tile-glaze"></div> <div class="tile-light"></div> <div class="tile-texture"></div> <div class="tile-hover"></div> <div class="tile-arrow">↗</div> <div class="tile-content">
-                        <div class="tile-label">Besoke design</div>
-                        <div class="tile-heading">Fireplaces</div>
-                    </div> </a>
-                <!-- BACKSPLASH --><a href="/backsplash" class="tile reveal rd1" id="tile-backsplash"> <div class="tile-glaze"></div> <div class="tile-light"></div> <div class="tile-texture"></div> <div class="tile-hover"></div> <div class="tile-arrow">↗</div> <div class="tile-content">
-                        <div class="tile-label">Kitchen panles</div>
-                        <div class="tile-heading">Backsplash</div>
-                    </div> </a>
-                <!-- DADOS --><a href="/dados-panels" class="tile reveal rd2" id="tile-dados"> <div class="tile-glaze"></div> <div class="tile-light"></div> <div class="tile-texture"></div> <div class="tile-hover"></div> <div class="tile-arrow">↗</div> <div class="tile-content">
-                        <div class="tile-label">Hallway</div>
-                        <div class="tile-heading">Dados &<br>Panels
-                        </div>
-                    </div> </a>
-                <!-- ART TILE CYCLER -->
-                <div class="tile art-tile reveal rd1" id="tile-art">
-                    <div class="tile-glaze"></div>
-                    <div class="tile-light"></div>
-                    <div class="art-svgs">
-                        <!-- GEO BIRD -->
-                        <svg id="svg-geobird" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100" height="100" fill="#b8b8aa"/>
-                            <path d="M0 0 L0 45 Q0 10 45 0 Z" fill="#8aaa80"/>
-                            <path d="M100 0 L55 0 Q90 0 100 35 Z" fill="#8aaa80"/>
-                            <ellipse cx="12" cy="88" rx="32" ry="32" fill="#8aaa80"/>
-                            <ellipse cx="88" cy="88" rx="32" ry="32" fill="#8aaa80"/>
-                            <path d="M18 0 L18 18 L0 18 L0 50 L18 50 L18 82 L0 82 L0 100 L50 100 L50 82 L82 82 L82 100 L100 100 L100 50 L82 50 L82 18 L100 18 L100 0 L50 0 L50 18 Z" fill="#1a4a28"/>
-                            <rect x="1" y="1" width="98" height="98" fill="none" stroke="#e8e0d0" stroke-width="2.5"/>
-                            <line x1="18" y1="0" x2="18" y2="100" stroke="#e8e0d0" stroke-width="2"/>
-                            <line x1="82" y1="0" x2="82" y2="100" stroke="#e8e0d0" stroke-width="2"/>
-                            <line x1="0" y1="18" x2="100" y2="18" stroke="#e8e0d0" stroke-width="2"/>
-                            <line x1="0" y1="82" x2="100" y2="82" stroke="#e8e0d0" stroke-width="2"/>
-                            <path d="M18 18 Q18 0 0 0" fill="none" stroke="#e8e0d0" stroke-width="2"/>
-                            <path d="M82 18 Q82 0 100 0" fill="none" stroke="#e8e0d0" stroke-width="2"/>
-                            <path d="M18 82 Q18 100 0 100" fill="none" stroke="#e8e0d0" stroke-width="2"/>
-                            <path d="M82 82 Q82 100 100 100" fill="none" stroke="#e8e0d0" stroke-width="2"/>
-                            <path d="M18 50 Q18 18 50 18" fill="none" stroke="#e8e0d0" stroke-width="2"/>
-                            <path d="M82 50 Q82 18 50 18" fill="none" stroke="#e8e0d0" stroke-width="2"/>
-                            <ellipse cx="50" cy="52" rx="5" ry="8" fill="#2a6040" stroke="#e8e0d0" stroke-width="1.5"/>
-                        </svg>
-                        <!-- THISTLE -->
-                        <svg id="svg-thistle" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100" height="100" fill="#d4c48a"/>
-                            <path d="M0 60 Q20 40 40 55 Q60 70 80 50 Q90 40 100 45 L100 100 L0 100 Z" fill="#c4b070"/>
-                            <path d="M35 95 Q38 70 42 55 Q46 40 44 25" stroke="#6a6020" stroke-width="3" fill="none" stroke-linecap="round"/>
-                            <path d="M60 95 Q58 72 56 58 Q54 44 56 30" stroke="#6a6020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                            <path d="M38 75 Q25 68 18 72 Q22 65 35 68 Z" fill="#6a6020" stroke="#e8dfc8" stroke-width="1.5"/>
-                            <path d="M42 62 Q30 52 22 55 Q28 48 40 54 Z" fill="#6a6020" stroke="#e8dfc8" stroke-width="1.5"/>
-                            <path d="M44 50 Q55 40 65 44 Q58 50 46 48 Z" fill="#6a6020" stroke="#e8dfc8" stroke-width="1.5"/>
-                            <path d="M56 68 Q68 60 75 64 Q70 70 58 66 Z" fill="#6a6020" stroke="#e8dfc8" stroke-width="1.5"/>
-                            <ellipse cx="42" cy="22" rx="10" ry="12" fill="#c8a050" stroke="#e8dfc8" stroke-width="2"/>
-                            <path d="M34 16 Q38 8 42 10 Q40 6 44 8 Q48 6 48 10 Q52 8 50 16" fill="#d4a060" stroke="#e8dfc8" stroke-width="1.5"/>
-                            <line x1="38" y1="22" x2="38" y2="14" stroke="#e8dfc8" stroke-width="1"/>
-                            <line x1="42" y1="22" x2="42" y2="12" stroke="#e8dfc8" stroke-width="1"/>
-                            <line x1="46" y1="22" x2="46" y2="14" stroke="#e8dfc8" stroke-width="1"/>
-                            <ellipse cx="42" cy="20" rx="5" ry="6" fill="#c89080" stroke="#e8dfc8" stroke-width="1.5"/>
-                            <ellipse cx="58" cy="32" rx="8" ry="10" fill="#c8a050" stroke="#e8dfc8" stroke-width="1.8"/>
-                            <ellipse cx="58" cy="31" rx="4" ry="5" fill="#c89080" stroke="#e8dfc8" stroke-width="1.3"/>
-                            <rect x="2" y="2" width="96" height="96" fill="none" stroke="#e8dfc8" stroke-width="2"/>
-                        </svg>
-                        <!-- BERRY CLUSTERS -->
-                        <svg id="svg-berry" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100" height="100" fill="#e8e0cc"/>
-                            <path d="M15 100 Q15 78 30 72 Q50 68 70 72 Q85 78 85 100 Z" fill="#4a6830"/>
-                            <path d="M15 100 Q10 85 20 78 Q25 75 30 78 Q35 82 30 90 Z" fill="#4a6830" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <path d="M85 100 Q90 85 80 78 Q75 75 70 78 Q65 82 70 90 Z" fill="#4a6830" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <path d="M38 72 Q50 60 62 72" fill="none" stroke="#4a6830" stroke-width="3"/>
-                            <line x1="34" y1="72" x2="28" y2="45" stroke="#4a6830" stroke-width="2.5" stroke-linecap="round"/>
-                            <line x1="50" y1="65" x2="50" y2="38" stroke="#4a6830" stroke-width="2.5" stroke-linecap="round"/>
-                            <line x1="66" y1="72" x2="72" y2="45" stroke="#4a6830" stroke-width="2.5" stroke-linecap="round"/>
-                            <line x1="28" y1="52" x2="20" y2="42" stroke="#4a6830" stroke-width="2" stroke-linecap="round"/>
-                            <line x1="28" y1="52" x2="36" y2="42" stroke="#4a6830" stroke-width="2" stroke-linecap="round"/>
-                            <line x1="50" y1="45" x2="42" y2="35" stroke="#4a6830" stroke-width="2" stroke-linecap="round"/>
-                            <line x1="50" y1="45" x2="58" y2="35" stroke="#4a6830" stroke-width="2" stroke-linecap="round"/>
-                            <line x1="72" y1="52" x2="64" y2="42" stroke="#4a6830" stroke-width="2" stroke-linecap="round"/>
-                            <line x1="72" y1="52" x2="80" y2="42" stroke="#4a6830" stroke-width="2" stroke-linecap="round"/>
-                            <circle cx="17" cy="38" r="5.5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="23" cy="33" r="5.5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="29" cy="38" r="5.5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="20" cy="28" r="5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="26" cy="28" r="5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="41" cy="30" r="5.5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="50" cy="27" r="5.5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="59" cy="30" r="5.5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="45" cy="22" r="5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="55" cy="22" r="5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="50" cy="17" r="5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="71" cy="38" r="5.5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="77" cy="33" r="5.5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="83" cy="38" r="5.5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="74" cy="28" r="5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <circle cx="80" cy="28" r="5" fill="#5a88b8" stroke="#e8e0cc" stroke-width="1.5"/>
-                            <rect x="2" y="2" width="96" height="96" fill="none" stroke="#e8e0cc" stroke-width="2"/>
-                        </svg>
-                        <!-- THREE FLOWERS -->
-                        <svg id="svg-flowers" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100" height="100" fill="#e8dfc8"/>
-                            <path d="M0 100 L0 68 Q0 85 18 85 Q35 85 35 100 Z" fill="#4a7898"/>
-                            <path d="M100 100 L100 68 Q100 85 82 85 Q65 85 65 100 Z" fill="#4a7898"/>
-                            <rect x="0" y="0" width="100" height="16" fill="#b8940a" opacity="0.7"/>
-                            <path d="M0 16 Q12 8 24 16 Q36 8 48 16 Q60 8 72 16 Q84 8 96 16 L100 16 L100 0 L0 0 Z" fill="#e8dfc8"/>
-                            <path d="M50 88 Q50 70 50 55 Q50 45 50 28" stroke="#4a6830" stroke-width="3" fill="none" stroke-linecap="round"/>
-                            <path d="M50 75 Q42 68 35 60 Q30 52 32 40" stroke="#4a6830" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                            <path d="M50 75 Q58 68 65 60 Q70 52 68 40" stroke="#4a6830" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                            <path d="M38 62 Q50 58 62 62" fill="none" stroke="#4a6830" stroke-width="2"/>
-                            <path d="M44 68 Q36 62 36 55 Q42 58 44 65 Z" fill="#4a6830" stroke="#e8dfc8" stroke-width="1.2"/>
-                            <path d="M56 68 Q64 62 64 55 Q58 58 56 65 Z" fill="#4a6830" stroke="#e8dfc8" stroke-width="1.2"/>
-                            <path d="M50 28 Q44 22 44 16 Q50 20 50 28" fill="#c88898" stroke="#e8dfc8" stroke-width="1.5"/>
-                            <path d="M50 28 Q56 22 56 16 Q50 20 50 28" fill="#c88898" stroke="#e8dfc8" stroke-width="1.5"/>
-                            <path d="M50 28 Q44 22 40 18 Q46 18 50 28" fill="#c88898" stroke="#e8dfc8" stroke-width="1.5"/>
-                            <path d="M50 28 Q56 22 60 18 Q54 18 50 28" fill="#c88898" stroke="#e8dfc8" stroke-width="1.5"/>
-                            <circle cx="50" cy="28" r="7" fill="#e8dfc8" stroke="#4a6830" stroke-width="1.5"/>
-                            <circle cx="50" cy="28" r="4" fill="#8aaa80" stroke="#e8dfc8" stroke-width="1"/>
-                            <path d="M32 40 Q26 34 26 28 Q32 32 32 40" fill="#c88898" stroke="#e8dfc8" stroke-width="1.3"/>
-                            <path d="M32 40 Q38 34 38 28 Q32 32 32 40" fill="#c88898" stroke="#e8dfc8" stroke-width="1.3"/>
-                            <circle cx="32" cy="40" r="6" fill="#e8dfc8" stroke="#4a6830" stroke-width="1.3"/>
-                            <circle cx="32" cy="40" r="3.5" fill="#8aaa80" stroke="#e8dfc8" stroke-width="1"/>
-                            <path d="M68 40 Q62 34 62 28 Q68 32 68 40" fill="#c88898" stroke="#e8dfc8" stroke-width="1.3"/>
-                            <path d="M68 40 Q74 34 74 28 Q68 32 68 40" fill="#c88898" stroke="#e8dfc8" stroke-width="1.3"/>
-                            <circle cx="68" cy="40" r="6" fill="#e8dfc8" stroke="#4a6830" stroke-width="1.3"/>
-                            <circle cx="68" cy="40" r="3.5" fill="#8aaa80" stroke="#e8dfc8" stroke-width="1"/>
-                            <rect x="2" y="2" width="96" height="96" fill="none" stroke="#e8dfc8" stroke-width="2"/>
-                        </svg>
-                    </div>
-                </div>
-                <!-- FIELD TILE --><a href="/field-tile" class="tile reveal rd2" id="tile-field"> <div class="tile-glaze"></div> <div class="tile-light"></div> <div class="tile-texture"></div> <div class="tile-hover"></div> <div class="tile-arrow">↗</div> <div class="tile-content">
-                        <div class="tile-label">HANDMADE</div>
-                        <div class="tile-heading">Field Tile<br>& Liner
-                        </div>
-                    </div> </a>
-                <!-- HOW IT'S MADE --><a href="#process" class="tile reveal rd1" id="tile-process"> <div class="tile-glaze"></div> <div class="tile-light"></div> <div class="tile-texture"></div> <div class="tile-hover"></div> <div class="tile-arrow">↗</div> <div class="tile-content">
-                        <div class="tile-label">The studio</div>
-                        <div class="tile-heading">Making Tile</div>
-                    </div> </a>
-                <!-- FILLER A -->
-                <div class="tile reveal rd2" id="tile-fill-a">
-                    <div class="tile-glaze"></div>
-                    <div class="tile-light"></div>
-                    <div class="tile-texture"></div>
-                </div>
-                <!-- FILLER B -->
-                <div class="tile reveal rd3" id="tile-fill-b">
-                    <div class="tile-glaze"></div>
-                    <div class="tile-light"></div>
-                    <div class="tile-texture"></div>
-                </div>
-            </div>
-        </div>
-        <!-- INTRO BAND -->
-        <section class="intro-band">
-            <div class="reveal">
-                <div class="intro-label">The Work</div>
-                <h2>Not printed.<br>Not extruded.<br>Hand made.</h2>
-                <p>There is a difference between a tile that was printed and a tile that is handmade. Cane Creek tiles are press-moulded by hand into plaster molds, trimmed, dried for three days, bisque fired, and glazed by hand from a palette of 34 studio-mixed colors before a second firing to cone 6.</p>
-                <p>Raised lines divide glaze colors the way lead divides colored glass. Glaze pools in the recesses, deepening the colors as it collects. You can feel the design as you see it.</p><a href="/how-its-made" class="link-arrow">How each tile is made</a>
-            </div>
-            <div class="sample-grid reveal rd2">
-                <div class="sample-tile">
-                    <span class="sample-tile-name">Geo Bird</span>
-                </div>
-                <div class="sample-tile">
-                    <span class="sample-tile-name">Thistle</span>
-                </div>
-                <div class="sample-tile">
-                    <span class="sample-tile-name">Berry Clusters</span>
-                </div>
-                <div class="sample-tile">
-                    <span class="sample-tile-name">Three Flowers</span>
-                </div>
-            </div>
-        </section>
-        <!-- PROCESS -->
-        <section class="process-section" id="process">
-            <div class="process-header">
-                <div class="reveal">
-                    <div class="section-label">How It's Made</div>
-                    <h2>Every tile made<br>by hand,<br><em>one at a time</em></h2>
-                </div>
-                <div class="reveal rd1">
-                    <p>The clay body is mixed in the studio from seven raw materials. Each tile is pressed by hand into a plaster mold, trimmed, and dried for three days before bisque firing. Glazes are mixed from raw oxides and applied by hand before a final cone 6 firing.</p>
-                    <p>There are no shortcuts in this process. That is the point.</p><a href="/how-its-made" class="link-arrow">The full process</a>
-                </div>
-            </div>
-            <div class="process-steps">
-                <div class="process-step reveal">
-                    <div class="step-num">01</div>
-                    <div class="step-title">Mix the Clay</div>
-                    <p class="step-desc">A 30-pound batch of studio clay body mixed by hand from seven raw materials including ball clay, silica, feldspar, and grog.</p>
-                </div>
-                <div class="process-step reveal rd1">
-                    <div class="step-num">02</div>
-                    <div class="step-title">Press the Tile</div>
-                    <p class="step-desc">Hand-pressed into CNC-cut plaster molds. Raised-line grooves cut with a V-bit to precise depth. Three days drying before bisque fire.</p>
-                </div>
-                <div class="process-step reveal rd2">
-                    <div class="step-num">03</div>
-                    <div class="step-title">Apply the Glaze</div>
-                    <p class="step-desc">Wax resist on the back. Full submersion in water. Studio-mixed colors applied by bulb syringe into the recesses. A fast clear overdip seals the surface.</p>
-                </div>
-                <div class="process-step reveal rd3">
-                    <div class="step-num">04</div>
-                    <div class="step-title">Fire to Cone 6</div>
-                    <p class="step-desc">A drop-and-soak cone 6 program with slow cool through quartz inversion. The glaze pools in the recesses, deepening the colors as it collects.</p>
-                </div>
-            </div>
-        </section>
-        <!-- CONTACT -->
-        <section class="contact-section" id="contact">
-            <div class="contact-copy reveal">
-                <div class="section-label" style="--accent: rgba(180,140,100,0.8);">Enquiries</div>
-                <h2>Start with<br><em>a conversation</em></h2>
-                <p>Tell us about your project — application, dimensions, aesthetic direction. We'll respond with a layout, a rendering, and a quote. No obligation.</p>
-                <p>We work directly with designers and architects or through your office, as you prefer.</p>
-                <div class="contact-detail"><strong>Peter Cane</strong>
-                    <br>
-                    peter@thehandmadetile.com<br>
-                    (410) 507-5503<br>
-                    <br>
-                    8756 S 87 Highway<br>Graham, NC 27253
-                </div>
-            </div>
-            <div class="contact-form reveal rd2">
-                <div class="form-row">
-                    <div class="form-field">
-                        <label>First Name</label>
-                        <input type="text" placeholder="Jane">
-                    </div>
-                    <div class="form-field">
-                        <label>Last Name</label>
-                        <input type="text" placeholder="Morris">
-                    </div>
-                </div>
-                <div class="form-field">
-                    <label>Email</label>
-                    <input type="email" placeholder="jane@studio.com">
-                </div>
-                <div class="form-field">
-                    <label>Firm or Company</label>
-                    <input type="text" placeholder="Morris Design Studio">
-                </div>
-                <div class="form-field">
-                    <label>Project Type</label>
-                    <select>
-                        <option value="">Select application…</option>
-                        <option>Fireplace Surround</option>
-                        <option>Kitchen Backsplash</option>
-                        <option>Hallway Dado</option>
-                        <option>Wall Panel</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-                <div class="form-field">
-                    <label>Tell us about your project</label>
-                    <textarea placeholder="Dimensions, aesthetic direction, timeline…"></textarea>
-                </div>
-                <button class="form-submit">Send Enquiry</button>
-            </div>
-        </section>
-        <footer><a href="/" class="footer-logo">Cane Creek Tile Co.</a><span class="footer-note">Handmade ceramic tile · Alamance County, North Carolina</span>
-            <ul class="footer-links">
-                <li>
-                    <a href="#collection">Collection</a>
-                </li>
-                <li>
-                    <a href="#process">Process</a>
-                </li>
-                <li>
-                    <a href="/about">About</a>
-                </li>
-                <li>
-                    <a href="#contact">Contact</a>
-                </li>
-            </ul>
-        </footer>
-        <script>
-// NAV logo fades in after hero scrolls past
-const nav = document.getElementById('nav');
-const navLogo = document.getElementById('navLogo');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
-  const heroH = document.getElementById('hero').offsetHeight;
-  navLogo.classList.toggle('visible', window.scrollY > heroH * 0.5);
-}, { passive: true });
-
-// SCROLL REVEAL
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-// SMOOTH SCROLL
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
-  });
-});
-
-// GLAZE PALETTE — G-series colors
-const GLAZES = [
-  '#a8c4d8','#7aaac0','#4a7cb0','#1a2a5a',
-  '#9ab478','#6a9458','#8aaa80','#3a6040',
-  '#d4c048','#d4849a','#e8e4dc','#c4a878',
-  '#a88050','#7a7030','#909898','#3a3028',
-];
-const HERO_COLORS = ['#4a7898','#6a9458','#3a6040','#4a7cb0','#8aaa80','#1a2a5a'];
-
-// GPU-accelerated color crossfade:
-// Each tile has two absolutely-positioned color layers.
-// We set the NEXT layer's color, then fade it in over 1.4s via opacity.
-// Opacity transitions are composited on the GPU — zero repaint.
-// When the fade completes, we swap: next becomes base, next resets to opacity 0.
-
-function makeTileLayers(el, initialColor) {
-  const base = document.createElement('div');
-  const next = document.createElement('div');
-  base.className = 'tile-color-base';
-  next.className = 'tile-color-next';
-  base.style.backgroundColor = initialColor;
-  next.style.backgroundColor = initialColor;
-  // Insert before first child so layers sit behind everything
-  el.insertBefore(next, el.firstChild);
-  el.insertBefore(base, el.firstChild);
-  return { base, next };
-}
-
-function crossfadeTo(layers, color, duration) {
-  layers.next.style.backgroundColor = color;
-  layers.next.style.transition = `opacity ${duration}ms ease`;
-  layers.next.classList.add('fading');
-  setTimeout(() => {
-    layers.base.style.backgroundColor = color;
-    layers.next.style.transition = 'none';
-    layers.next.classList.remove('fading');
-  }, duration + 50);
-}
-
-// Hero tile
-const heroTile = document.getElementById('hero-tile');
-const heroLayers = makeTileLayers(heroTile, HERO_COLORS[0]);
-let heroCi = 0;
-function cycleHero() {
-  heroCi = (heroCi + 1) % HERO_COLORS.length;
-  crossfadeTo(heroLayers, HERO_COLORS[heroCi], 1400);
-}
-setInterval(cycleHero, 4000);
-
-// Destination tiles — single consolidated timer, staggered via offset
-const DEST = [
-  { id: 'tile-fireplaces', ci: 2,  offset: 0 },
-  { id: 'tile-backsplash', ci: 5,  offset: 700 },
-  { id: 'tile-dados',      ci: 9,  offset: 1400 },
-  { id: 'tile-field',      ci: 12, offset: 2100 },
-  { id: 'tile-process',    ci: 7,  offset: 2800 },
-  { id: 'tile-fill-a',     ci: 0,  offset: 3500 },
-  { id: 'tile-fill-b',     ci: 14, offset: 4200 },
-];
-
-DEST.forEach(t => {
-  t.el = document.getElementById(t.id);
-  if (!t.el) return;
-  t.layers = makeTileLayers(t.el, GLAZES[t.ci]);
-  setTimeout(function schedule() {
-    let ni;
-    do { ni = Math.floor(Math.random() * GLAZES.length); } while (ni === t.ci);
-    t.ci = ni;
-    crossfadeTo(t.layers, GLAZES[ni], 1400);
-    setTimeout(schedule, 4000 + Math.random() * 5000);
-  }, t.offset + Math.random() * 1000);
-});
-
-// ART TILE — background color crossfade + SVG opacity fade
-const artTile = document.getElementById('tile-art');
-const svgIds = ['svg-geobird','svg-thistle','svg-berry','svg-flowers'];
-const artBgs = ['#b8c4b0','#d4c48a','#e8e0cc','#e8dfc8'];
-let curSvg = 0;
-let artLayers = null;
-
-if (artTile) {
-  artLayers = makeTileLayers(artTile, artBgs[0]);
-  document.getElementById(svgIds[0]).classList.add('active');
-}
-
-function cycleArt() {
-  if (!artTile) return;
-  document.getElementById(svgIds[curSvg]).classList.remove('active');
-  curSvg = (curSvg + 1) % svgIds.length;
-  crossfadeTo(artLayers, artBgs[curSvg], 1200);
-  setTimeout(() => document.getElementById(svgIds[curSvg]).classList.add('active'), 300);
-}
-if (artTile) setInterval(cycleArt, 4500);
-</script>
-    </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cane Creek Tile Co. — Coming Soon</title>
+<meta name="description" content="Cane Creek Tile Co. — handmade ceramic art tile, North Carolina. New site coming soon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #1c1a18;
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .tile {
+    width: min(560px, 100%);
+    aspect-ratio: 1;
+    background: #4a7898;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 9%;
+    box-shadow:
+      inset 3px 3px 8px rgba(255,255,255,0.18),
+      inset -3px -3px 8px rgba(0,0,0,0.25),
+      0 20px 60px rgba(0,0,0,0.45);
+  }
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,0.16) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.3rem, 7vw, 3.4rem);
+    line-height: 1.05;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .rule {
+    width: 36px;
+    height: 1px;
+    background: rgba(255,255,255,0.4);
+    margin: 26px 0;
+    position: relative;
+  }
+  .soon {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .note {
+    font-size: clamp(0.95rem, 2.4vw, 1.08rem);
+    line-height: 1.75;
+    color: rgba(255,255,255,0.78);
+    position: relative;
+  }
+  .phone {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: clamp(1.15rem, 3.4vw, 1.4rem);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.35);
+    padding-bottom: 2px;
+    position: relative;
+  }
+  .phone:hover { border-bottom-color: #fff; }
+</style>
+</head>
+<body>
+  <main class="tile">
+    <h1 class="name">Cane Creek<br>Tile Co.</h1>
+    <div class="rule"></div>
+    <p class="soon">Coming soon</p>
+    <p class="note">If you really need to reach us about handmade tile, call or text me at</p>
+    <a class="phone" href="tel:+14105075503">410-507-5503</a>
+  </main>
+</body>
 </html>
