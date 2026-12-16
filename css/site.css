@@ -84,8 +84,9 @@ h2 em { font-style: italic; }
 .step .n { font-family: var(--serif); font-size: 2.6rem; color: var(--accent); line-height: 1; }
 .step h3 { font-size: 0.9rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin: 12px 0 8px; }
 .step p { font-size: 0.98rem; color: var(--ink-soft); }
-.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.photo-pair img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.photo-grid img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+.photo-grid figcaption { font-size: 0.85rem; color: var(--mid); margin-top: 6px; }
 
 /* ── DESIGNERS ── */
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 40px; }
