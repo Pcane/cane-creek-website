@@ -3,98 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cane Creek Tile Co. — Coming Soon</title>
-<meta name="description" content="Cane Creek Tile Co. — handmade ceramic art tile, North Carolina. New site coming soon.">
+<title>Cane Creek Tile Co. — Handmade Art Tile, North Carolina</title>
+<meta name="description" content="Handmade relief, raised-line and field tile in the Arts and Crafts and Art Nouveau tradition, made in North Carolina between Chapel Hill and Greensboro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body {
-    background: #1c1a18;
-    color: #fff;
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-  .tile {
-    width: min(560px, 100%);
-    aspect-ratio: 1;
-    background: #4a7898;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 9%;
-    box-shadow:
-      inset 3px 3px 8px rgba(255,255,255,0.18),
-      inset -3px -3px 8px rgba(0,0,0,0.25),
-      0 20px 60px rgba(0,0,0,0.45);
-  }
-  .tile::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,0.16) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  .name {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(2.3rem, 7vw, 3.4rem);
-    line-height: 1.05;
-    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
-    position: relative;
-  }
-  .rule {
-    width: 36px;
-    height: 1px;
-    background: rgba(255,255,255,0.4);
-    margin: 26px 0;
-    position: relative;
-  }
-  .soon {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(1.4rem, 4vw, 1.9rem);
-    color: rgba(255,255,255,0.9);
-    margin-bottom: 18px;
-    position: relative;
-  }
-  .note {
-    font-size: clamp(0.95rem, 2.4vw, 1.08rem);
-    line-height: 1.75;
-    color: rgba(255,255,255,0.78);
-    position: relative;
-  }
-  .phone {
-    display: inline-block;
-    margin-top: 14px;
-    font-size: clamp(1.15rem, 3.4vw, 1.4rem);
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    color: #fff;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255,255,255,0.35);
-    padding-bottom: 2px;
-    position: relative;
-  }
-  .phone:hover { border-bottom-color: #fff; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <main class="tile">
-    <h1 class="name">Cane Creek<br>Tile Co.</h1>
-    <div class="rule"></div>
-    <p class="soon">Coming soon</p>
-    <p class="note">If you really need to reach us about handmade tile, call or text me at</p>
-    <a class="phone" href="tel:+14105075503">410-507-5503</a>
-  </main>
+
+<header class="site-header">
+  <a class="logo" href="index.html">Cane Creek Tile Co.</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <ul class="nav" id="nav">
+    <li><a href="#art-tile">Art Tile</a></li>
+    <li><a href="#field-tile">Field Tile</a></li>
+    <li><a href="#process">How It's Made</a></li>
+    <li><a href="#designers">For Designers</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</header>
+
+<div class="hero">
+  <img src="img/hero.jpg" alt="Close view of a glossy amber raised-line tile, its glaze pooled in the recesses">
+  <div class="hero-text">
+    <h1>Handmade art tile</h1>
+    <p>Made in North Carolina</p>
+  </div>
+</div>
+
+<section class="intro">
+  <div class="wrap lede">
+    <p>Cane Creek Tile makes handmade tile in North Carolina, between Chapel Hill and Greensboro. We mix our own clay, make our own glazes, and hand-press and fire every tile ourselves.</p>
+    <p>We make relief, raised-line and field tile, along with several styles of border tile, for fireplaces, wall panels, hallways, bathroom walls and kitchens.</p>
+    <p>Much of our work follows the Arts and Crafts and Art Nouveau tile of the late 19th and early 20th centuries. It's inspired by C.F.A. Voysey, William De Morgan and the other designers of that era.</p>
+    <p>We work directly with architects and designers on custom installations.</p>
+  </div>
+</section>
+
+<section class="alt" id="art-tile">
+  <div class="wrap">
+    <div class="eyebrow">The collection</div>
+    <h2>Art tile</h2>
+    <div class="grid">
+      <a class="card" href="tiles/geometric.html">
+        <div class="img"><img src="img/geo-amber.jpg" alt="Geometric raised-line tile in amber glaze" loading="lazy"></div>
+        <h3>Geometric</h3>
+        <div class="sub">Raised line · amber</div>
+        <span class="go">View tile →</span>
+      </a>
+      <a class="card" href="tiles/geometric.html#green">
+        <div class="img"><img src="img/geo-green.jpg" alt="Geometric raised-line tile in green glaze" loading="lazy"></div>
+        <h3>Geometric</h3>
+        <div class="sub">Raised line · green</div>
+        <span class="go">View tile →</span>
+      </a>
+      <a class="card" href="tiles/thistle.html">
+        <div class="img"><img src="img/thistle.jpg" alt="Thistle art tiles set in a band with cream subway field tile" loading="lazy"></div>
+        <h3>Thistle</h3>
+        <div class="sub">Raised line · border band</div>
+        <span class="go">View tile →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="field-tile">
+  <div class="wrap">
+    <div class="eyebrow">Field tile</div>
+    <h2>Field tile to <em>complete the installation</em></h2>
+    <div class="lede"><p>Handmade 3×6 field tile in our own glazes, made to sit with the art tile.</p></div>
+    <div class="grid">
+      <a class="card" href="tiles/field-tile.html">
+        <div class="img"><img src="img/field-cream.jpg" alt="Cream 3 by 6 handmade subway field tile" loading="lazy"></div>
+        <h3>Cream</h3>
+        <div class="sub">3×6 field tile</div>
+        <span class="go">View tile →</span>
+      </a>
+      <a class="card" href="tiles/field-tile.html">
+        <div class="placeholder">Photo to come</div>
+        <h3>Second color</h3>
+        <div class="sub">3×6 field tile</div>
+        <span class="go">View tile →</span>
+      </a>
+      <a class="card" href="tiles/field-tile.html">
+        <div class="placeholder">Photo to come</div>
+        <h3>Third color</h3>
+        <div class="sub">3×6 field tile</div>
+        <span class="go">View tile →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="process">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow">How it's made</div>
+        <h2>Not printed. Not extruded. <em>Hand made.</em></h2>
+        <div class="lede">
+          <p>Cane Creek tiles are press-moulded by hand into plaster molds, trimmed, dried for three days, bisque fired, and glazed by hand before a second firing to cone 6.</p>
+          <p>Raised lines divide glaze colors the way lead divides colored glass. Glaze pools in the recesses, deepening the colors as it collects. You can feel the design as you see it.</p>
+        </div>
+      </div>
+      <div class="photo-pair">
+        <img src="img/process-pressed.jpg" alt="Four pressed tiles before glazing" loading="lazy">
+        <img src="img/process-detail.jpg" alt="Close view of raised lines on an unglazed tile" loading="lazy">
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Mix the clay</h3><p>A studio clay body mixed by hand from seven raw materials, including ball clay, silica, feldspar and grog.</p></div>
+      <div class="step"><div class="n">02</div><h3>Press the tile</h3><p>Hand-pressed into CNC-cut plaster molds, then three days drying before the bisque firing.</p></div>
+      <div class="step"><div class="n">03</div><h3>Apply the glaze</h3><p>Studio-mixed colors applied by syringe into the recesses, then a clear overcoat to seal the surface.</p></div>
+      <div class="step"><div class="n">04</div><h3>Fire to cone 6</h3><p>A slow cone 6 firing. The glaze pools in the recesses, deepening the colors as it collects.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="designers">
+  <div class="wrap">
+    <div class="eyebrow">For architects &amp; designers</div>
+    <h2>Specifying Cane Creek tile</h2>
+    <div class="facts">
+      <div class="fact"><h3>Samples</h3><p class="todo">Sample policy to come.</p></div>
+      <div class="fact"><h3>Lead times</h3><p class="todo">Typical lead times to come.</p></div>
+      <div class="fact"><h3>Pricing</h3><p class="todo">Starting price or quote approach to come.</p></div>
+      <div class="fact"><h3>Technical data</h3><p class="todo">Sizes, thickness, clay body, interior/exterior use, care. Spec sheet download to come.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark contact" id="contact">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow" style="color:#c9a27a">Enquiries</div>
+      <h2>Start with <em>a conversation</em></h2>
+      <p>Tell us about your project — application, dimensions, aesthetic direction. We'll respond with a layout, a rendering, and a quote. No obligation.</p>
+      <div class="details">
+        <a href="mailto:peter@thehandmadetile.com">peter@thehandmadetile.com</a><br>
+        <a href="tel:+14105075503">410-507-5503</a>
+      </div>
+    </div>
+    <form name="enquiry" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="enquiry">
+      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+      <div class="row2">
+        <div><label for="f-first">First name</label><input id="f-first" name="first-name" required></div>
+        <div><label for="f-last">Last name</label><input id="f-last" name="last-name" required></div>
+      </div>
+      <div><label for="f-email">Email</label><input id="f-email" type="email" name="email" required></div>
+      <div><label for="f-firm">Firm or company</label><input id="f-firm" name="firm"></div>
+      <div><label for="f-type">Project type</label>
+        <select id="f-type" name="project-type">
+          <option value="">Select…</option>
+          <option>Fireplace surround</option>
+          <option>Kitchen backsplash</option>
+          <option>Bathroom wall</option>
+          <option>Hallway dado</option>
+          <option>Wall panel</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div><label for="f-msg">Tell us about your project</label><textarea id="f-msg" name="message" required></textarea></div>
+      <button class="btn" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>Cane Creek Tile Co. · Handmade tile · North Carolina</span>
+  <a href="mailto:peter@thehandmadetile.com">peter@thehandmadetile.com</a>
+</footer>
+
+<script src="js/site.js"></script>
 </body>
 </html>
