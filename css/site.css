@@ -81,6 +81,7 @@ h2 em { font-style: italic; }
 /* ── PROCESS ── */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 56px; }
+.step img { width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 18px; }
 .step .n { font-family: var(--serif); font-size: 2.6rem; color: var(--accent); line-height: 1; }
 .step h3 { font-size: 0.9rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin: 12px 0 8px; }
 .step p { font-size: 0.98rem; color: var(--ink-soft); }
