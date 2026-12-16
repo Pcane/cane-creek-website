@@ -96,6 +96,14 @@ h2 em { font-style: italic; }
 .fact p { color: var(--ink-soft); font-size: 0.98rem; }
 .todo { color: #a0522d; font-style: italic; }
 
+.order { list-style: none; counter-reset: o; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; margin: 8px 0 56px; }
+.order li { counter-increment: o; border-top: 1px solid var(--rule); padding-top: 18px; }
+.order li::before { content: counter(o, decimal-leading-zero); font-family: var(--serif); font-size: 2.2rem; color: var(--accent); line-height: 1; display: block; margin-bottom: 10px; }
+.order h3 { font-size: 0.9rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; }
+.order p { color: var(--ink-soft); font-size: 0.98rem; }
+@media (max-width: 1000px) { .order { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .order { grid-template-columns: 1fr; } }
+
 /* ── CONTACT ── */
 .contact .split { align-items: start; }
 .contact p { color: rgba(255,255,255,0.72); }
