@@ -51,6 +51,8 @@ a { color: inherit; }
 @media (max-aspect-ratio: 3/4) { .hero video { object-position: 25% 50%; } }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,14,8,0.6) 0%, rgba(20,14,8,0) 45%); }
 .hero-text { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(40px, 9vh, 96px); z-index: 2; color: #fff; }
+@media (min-width: 861px) { .hero-text { text-align: right; } }
+.hero::after { background: linear-gradient(to top, rgba(20,14,8,0.55) 0%, rgba(20,14,8,0) 45%); }
 .hero-text h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(2.8rem, 7vw, 6rem); line-height: 1; text-shadow: 0 2px 24px rgba(0,0,0,0.35); }
 .hero-text p { margin-top: 14px; font-size: clamp(1rem, 1.5vw, 1.25rem); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.9; }
 
