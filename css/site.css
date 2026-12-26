@@ -2,8 +2,8 @@
 :root {
   --ink: #1c1a18;
   --ink-soft: #4a4540;
-  --mid: #7a726a;
-  --paper: #f6f2ea;
+  --mid: #6b635b;
+  --paper: #efe7d8;
   --white: #fffdf9;
   --rule: #ddd5c8;
   --accent: #8a5a2b;
@@ -65,6 +65,7 @@ h2 em { font-style: italic; }
 .lede { font-size: clamp(1.05rem, 1.4vw, 1.2rem); color: var(--ink-soft); max-width: 46em; }
 .lede p + p { margin-top: 1em; }
 .alt { background: var(--paper); }
+section + section:not(.dark) { border-top: 1px solid #d6c9b2; }
 .dark { background: var(--ink); color: #fff; }
 
 .intro .lede { font-size: clamp(1.15rem, 1.7vw, 1.4rem); color: var(--ink); font-family: var(--serif); font-weight: 400; line-height: 1.6; max-width: 36em; }
