@@ -22,14 +22,13 @@ a { color: inherit; }
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 22px var(--pad);
+  padding: 16px var(--pad);
   color: #fff;
   background: linear-gradient(to bottom, rgba(20,16,12,0.62), rgba(20,16,12,0));
-  transition: background 0.3s, padding 0.3s, color 0.3s, box-shadow 0.3s;
+  transition: background-color 0.2s, color 0.2s;
 }
 .site-header.solid, .site-header.on-light {
   background: rgba(255,253,249,0.97); color: var(--ink);
-  padding-top: 14px; padding-bottom: 14px;
   box-shadow: 0 1px 0 var(--rule);
 }
 .logo { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1; text-decoration: none; letter-spacing: 0.01em; }

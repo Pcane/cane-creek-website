@@ -8,6 +8,26 @@
     if (!hero) { header.classList.add('solid'); return; }
     header.classList.toggle('solid', window.scrollY > hero.offsetHeight - 120);
   }
+  // Hold the hero at its first height, so the page doesn't jump when a phone's toolbars slide away
+  if (hero) {
+    var lastWidth = 0;
+    var fixHero = function () {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      hero.style.height = '';
+      hero.style.height = hero.offsetHeight + 'px';
+    };
+    fixHero();
+    window.addEventListener('resize', fixHero);
+    // Rest the hero video while it is off screen
+    var video = hero.querySelector('video');
+    if (video && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        if (!video.getAttribute('src')) return;
+        if (e[0].isIntersecting) { var p = video.play(); if (p) p.catch(function () {}); } else video.pause();
+      }).observe(hero);
+    }
+  }
   window.addEventListener('scroll', update, { passive: true });
   update();
   if (btn) btn.addEventListener('click', function () {
