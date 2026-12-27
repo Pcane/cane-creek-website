@@ -166,8 +166,8 @@ footer a { text-decoration: none; }
 
 /* ── COLORWAYS (field tile sizes) ──
    To change a colorway, edit its colors here. The drawings on tiles/field-tile.html update by themselves. */
-#blue-green   { --field: #045028; --cap: #0d3542; --base: #0d3542; --liner: #045028; --strip: #045028; --grout: #b9b09c; }
-#cream-yellow { --field: #e3d8bd; --cap: #045028; --base: #045028; --liner: #c29a35; --strip: #c29a35; --grout: #b9b09c; }
+#blue-green   { --field: #045028; --cap: #0d3542; --base: #0d3542; --liner: #045028; --grout: #b9b09c; }
+#cream-yellow { --field: #e3d8bd; --cap: #045028; --base: #045028; --liner: #c29a35; --grout: #b9b09c; }
 .defs { position: absolute; }
 .colorways { display: grid; gap: clamp(56px, 7vw, 96px); margin-top: clamp(40px, 5vw, 64px); }
 .colorway { scroll-margin-top: 90px; }
