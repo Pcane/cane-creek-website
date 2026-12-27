@@ -163,3 +163,18 @@ footer a { text-decoration: none; }
 @media (max-width: 860px) { .dado-feature { grid-template-columns: 1fr; } }
 .card[id] { scroll-margin-top: 90px; }
 .dado .see-field { margin-top: 18px; font-size: 0.95rem; }
+
+/* ── COLORWAYS (field tile sizes) ──
+   To change a colorway, edit its colors here. The drawings on tiles/field-tile.html update by themselves. */
+#blue-green   { --field: #045028; --cap: #0d3542; --base: #0d3542; --strip: #045028; --grout: #b9b09c; }
+#cream-yellow { --field: #e3d8bd; --cap: #045028; --base: #045028; --strip: #c29a35; --grout: #b9b09c; }
+.defs { position: absolute; }
+.colorways { display: grid; gap: clamp(56px, 7vw, 96px); margin-top: clamp(40px, 5vw, 64px); }
+.colorway { scroll-margin-top: 90px; }
+.colorway h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.15; margin-bottom: 8px; }
+.colorway p { color: var(--ink-soft); }
+.cw-art { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: 24px; }
+.cw-art svg { width: 100%; height: auto; display: block; }
+.sz { font-family: var(--serif); font-size: 0.92px; fill: var(--ink); }
+.us { font-family: var(--sans); font-weight: 400; font-size: 0.5px; fill: var(--mid); }
+@media (max-width: 860px) { .cw-art { grid-template-columns: 1fr; } }
