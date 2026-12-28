@@ -94,9 +94,9 @@ def k3(I,ct,t,h):
         cl(y,tileimg(6,1,'#4a2814'));cl(y+1.1875,TT[i%2]*(1+rng.normal(0,.02)));cl(y+7.375,tileimg(6,1,'#4a2814'))
 def k4(I,ct,t,h):
     # pond as one long band, like the thistle band
-    gr='#6f7770';y=ct-3.1875-1.1875-6.1875-1.1875+.1875
+    gr='#6f7770';y=ct-2*3.1875-1.1875-6.1875-1.1875+.1875
     pk=lambda r,k:M if (k*5+r*3)%11 in(0,1,4) else D
-    field(I,0,h,120,y-.1875,pk,gr,y-.1875);field(I,0,ct-3.1875,120,ct,pk,gr,ct)
+    field(I,0,h,120,y-.1875,pk,gr,y-.1875);field(I,0,ct-2*3.1875,120,ct,pk,gr,ct)
     box(I,0,y-.1875,120,8.75,gr)
     for i in range(-10,10):
         x=60+i*g+.09
