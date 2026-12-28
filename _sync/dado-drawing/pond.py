@@ -10,15 +10,16 @@ def lily(water,sp={},pad='#4f7a3a',flower='#ece2c6',seed=1):
     t=t.replace('#c2b59b',water).replace('#8d9748',pad).replace('#bf8e25','#c29a35').replace('#231f20','#d9d6bd').replace('stroke-width="1.32"','stroke-width="2.3"')
     cairosvg.svg2png(bytestring=t.encode(),write_to='p.png',output_width=1200,output_height=1200)
     a=cv2.imread('p.png').astype(np.float32);r=np.random.default_rng(seed)
+    ln=(np.abs(a-hx('#d9d6bd')).sum(2)<15).astype(np.float32)
     n=G(r.normal(0,1,(75,75)),5);n=cv2.resize(n/n.std(),(1200,1200),interpolation=cv2.INTER_CUBIC)
     a*=(1+.055*n)[...,None]
     # glaze pools darker beside the raised lines
-    ln=(np.abs(a-hx('#d9d6bd')).sum(2)<60).astype(np.float32);p=np.clip(G(ln,16)*1.5,0,.3);a*=(1-p*(1-ln))[...,None]
+    p=np.clip(G(ln,16)*1.5,0,.3);a*=(1-p*(1-ln))[...,None]
     return np.clip(a,0,255).astype(np.uint8)
 
 GREEN='#0b5a30';C={'d':WATER,'m':'#234f63','l':'#3d6f80'}
 # subway rows, left to right. h1,h4 are shifted half a tile left
-h1='lddmddldd';h2='dmdddmldd';h3='ddmldddmd';h4='dmddddlmd'
+h1='mddmmddmm';h2='dmdddmddd';h3='ddmmddmmd';h4='dmdddmddd'
 def tile(al,ar,bl,br,i):
     sp={12:al,4:al,6:ar,11:ar,9:bl,7:bl,2:br,10:br}
     return lily(WATER,{n:C[c] for n,c in sp.items()},seed=i%4)
@@ -41,6 +42,6 @@ def draw(fn,flow=True):
         y+=h+g
     o=cv2.resize(np.clip(I,0,255),(size,size),interpolation=cv2.INTER_AREA).round().astype(np.uint8);cv2.imwrite(fn,o,[1,90]);return o
 import PIL.Image as P
-A=draw('dado-pond-final.jpg')
-P.fromarray(A[...,::-1]).crop((0,400,1600,1600)).save('/mnt/user-data/outputs/pond-final-dado.jpg',quality=92)
-cv2.imwrite('lf-pond.png',tile('m','d','d','l',1))
+A=draw('dado-two-m.jpg')
+P.fromarray(A[...,::-1]).crop((0,400,1600,1600)).save('/home/claude/work/dado3/two-m.jpg',quality=92)
+cv2.imwrite('lf-pond.png',tile('m','d','d','m',1))
