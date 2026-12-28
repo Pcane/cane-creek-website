@@ -191,3 +191,8 @@ footer a { text-decoration: none; }
   .hero-text { left: 44px; right: 44px; bottom: 40px; }
   .hero-text h1 { font-size: clamp(2.6rem, 5vw, 4.6rem); }
 }
+
+/* Old catalog picture a design comes from */
+.source-pic { margin-top: 40px; }
+.source-pic img { width: 100%; height: auto; }
+.source-pic figcaption { font-size: 0.9rem; color: var(--mid); margin-top: 8px; }
