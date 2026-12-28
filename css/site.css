@@ -204,3 +204,4 @@ footer a { text-decoration: none; }
 .wall-links span { display: block; margin-top: 8px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
 .alt .dado .specs, .alt .dado .specs div { border-color: #d6c9b2; }
 .alt .dado:not(.kitchen) > img { aspect-ratio: 4/3; object-fit: cover; object-position: bottom; }
+.grid.four { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
