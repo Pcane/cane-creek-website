@@ -178,3 +178,7 @@ footer a { text-decoration: none; }
 .sz { font-family: var(--serif); font-size: 0.92px; fill: var(--ink); }
 .us { font-family: var(--sans); font-weight: 400; font-size: 0.5px; fill: var(--mid); }
 @media (max-width: 860px) { .cw-art { grid-template-columns: 1fr; } }
+
+/* Kitchens: wide picture on top, text below */
+.product.kitchen { grid-template-columns: 1fr; gap: clamp(24px, 3vw, 40px); }
+.product.kitchen > div { max-width: 46em; }
