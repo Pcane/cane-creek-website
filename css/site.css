@@ -205,3 +205,9 @@ footer a { text-decoration: none; }
 .alt .dado .specs, .alt .dado .specs div { border-color: #d6c9b2; }
 .alt .dado:not(.kitchen) > img { aspect-ratio: 4/3; object-fit: cover; object-position: bottom; }
 .grid.four { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+
+/* Home page designs: three to a row, last row centered */
+.grid.center { --g: clamp(16px, 2.4vw, 32px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); }
+.grid.center .card { width: calc((100% - 2 * var(--g)) / 3 - 0.1px); }
+@media (max-width: 1000px) { .grid.center .card { width: calc((100% - var(--g)) / 2 - 0.1px); } }
+@media (max-width: 620px) { .grid.center .card { width: 100%; } }
