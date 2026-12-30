@@ -1,11 +1,11 @@
 CIRCLE ROSE, THIN VERSION, SLOW FILES - RUN SHEET (Dec 30 2026)
 Same cuts as ROSE THIN, only slower. Use these, not the ROSE THIN files.
-Top speed 40 in/min. Cutting speed 30 (files 1, 2) and 18 (files 3, 4).
+Top speed 40 in/min sideways, 6 in/min up and down. Cutting speed 30 (files 1, 2) and 18 (files 3, 4).
 Frame .445" wet (about .41" fired). Deepest cut .530".
 Block 10.25 x 10.25 x 3.5". All lifts are .3" above the block top.
 NOT YET CUT. Checked on the computer only.
 
-FIRST: TEST 8 rose pocket in the air (Machine test folder), about 15 min.
+TEST 8 and TEST 9 passed on Dec 30. If the machine is moved or bumped, run TEST 8 again:
 [ ] No block, no bit, router off
 [ ] 3.5" clear front, back, left and right
 [ ] Both Y gaps within .010 of where they started
@@ -16,20 +16,21 @@ BEFORE THE FIRST CUT
 [ ] Clamps more than 3.5" from center, and nothing taller than the block near the cut.
 [ ] Z must be able to rise .3" above the block top.
 [ ] Router dial 18,000. Router is switched on by hand.
-[ ] Write down both Y gaps. Check them again after file 1.
+[ ] Write down both Y gaps. Check them again after every file.
 
 BIT 1: SpeTool M02002 (1/4" ball)
 [ ] Zero Z on the block top (agree the spot after measuring the corners)
 [ ] 1 pocket     about 45 min   floor should measure .288" deep, within .010
-[ ] 2 rough      about 1 h 25 min   same zero, do not re-zero
+[ ] 2 rough      about 1 h 40 min   same zero, do not re-zero
     If the pocket is wrong, STOP before file 2.
+[ ] After each file: Z zero should still drag the paper the same at the same spot.
 
 BIT 2: SpeTool W01004 (2 mm tapered ball)
 [ ] At least .65" of bit showing below the collet nut
 [ ] Zero Z on the block top again, same spot
-[ ] 3 rough      about 1 h 15 min
-[ ] 4 finish     about 4 h 10 min   same zero, do not re-zero
+[ ] 3 rough      about 1 h 35 min
+[ ] 4 finish     about 4 h 45 min   same zero, do not re-zero
 
 Run them in order 1, 2, 3, 4. Files 2, 3 and 4 start down inside the pocket,
 so running one out of order plunges into solid plaster.
-Total about 7 1/2 hours of cutting.
+Total about 8 3/4 hours of cutting.
