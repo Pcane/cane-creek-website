@@ -42,7 +42,8 @@ def straight():
     """tips square to the tile; heights kept close to the real rose (background 0.11 below the frame, button 0.08 above)"""
     H=np.full(X.shape,.08);H=np.maximum(tri(H),.08)
     q=dict(turn=0,bend=0,blunt=.80)
-    H=ring(H,8,0,r0=.60,L=1.96,W=.96,base=.122,tilt=.012,teeth=6,peak=.565,**q)
+    if rose.BACK: H=ring(H,8,22.5,r0=.90,L=rose.BACK-.90,W=.86,base=.100,tilt=0,teeth=6,peak=.60,**q)   # Suzie's leaves, tucked behind
+    H=ring(H,8,0,r0=.60,L=1.96,W=(.82 if rose.BACK else .96),base=.122,tilt=.012,teeth=6,peak=.565,**q)
     H=ring(H,8,22.5,r0=.38,L=1.44,W=.68,base=.139,tilt=.010,teeth=5,peak=.53,**q)
     H=ring(H,8,0,r0=.20,L=.97,W=.42,base=.152,tilt=.008,teeth=3,peak=.52,**q)
     # the real frame, corner triangles and button, straight from Peter's file

@@ -32,6 +32,7 @@ def rose(H,cx,cy,R,rot=0,lift=0.):
 RIB='vein'
 LOOSE=0
 VALLEY=1
+BACK=0
 def leaf(H,x0,y0,ang,L,W,base,bend=0.,tip=.05,twist=.03,teeth=9,peak=.39,blunt=.62):
     """rose leaf: pointed oval, toothed edge, sunk midrib, side veins, one half tilted up"""
     ang=np.radians(ang);dx,dy=X-x0,Y-y0;u=(dx*np.cos(ang)+dy*np.sin(ang))/L;v=(-dx*np.sin(ang)+dy*np.cos(ang))/L
