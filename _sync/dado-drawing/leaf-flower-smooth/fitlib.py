@@ -12,8 +12,9 @@ def resample(P,h=.8):
     s=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]
     n=max(12,int(s[-1]/h));u=np.linspace(0,s[-1],n)
     return np.c_[np.interp(u,s,P[:,0]),np.interp(u,s,P[:,1])],s[-1]
+HL=[1.0];WK=2.0
 def build(x,N,A,B):
-    K=[A]+[x[2*i:2*i+2] for i in range(N-1)]+[B];o=2*(N-1);th=x[o:o+N+1];h=np.exp(np.clip(x[o+N+1:],.7,4.9))
+    K=[A]+[x[2*i:2*i+2] for i in range(N-1)]+[B];o=2*(N-1);th=x[o:o+N+1];h=HL[0]/N*(.17+.36/(1+np.exp(-x[o+N+1:])))
     out=[]
     for i in range(N):
         a,b=th[i],th[i+1]
@@ -21,7 +22,7 @@ def build(x,N,A,B):
     return out
 def fit(Q,L,N):
     n=len(Q);ix=[round(i*(n-1)/N) for i in range(N+1)];d=np.gradient(Q,axis=0);ang=np.unwrap(np.arctan2(d[:,1],d[:,0]))
-    x0=np.r_[Q[ix[1:-1]].ravel(),ang[ix],np.full(2*N,math.log(L/N/3))]
+    x0=np.r_[Q[ix[1:-1]].ravel(),ang[ix],np.zeros(2*N)];HL[0]=L
     T=np.linspace(0,1,max(12,n//N))
     tr=cKDTree(Q)
     def r(x):
@@ -29,7 +30,9 @@ def fit(Q,L,N):
         m=min(len(C),n);C,_l=C,0
         a=tr.query(C)[0];b=cKDTree(C).query(Q)[0]
         q=np.linspace(0,1,n);c=np.linspace(0,1,len(C));C2=np.c_[np.interp(q,c,C[:,0]),np.interp(q,c,C[:,1])]
-        return np.r_[(C2-Q).ravel()]
+        B=build(x,N,Q[0],Q[-1]);kv=lambda p0,p1,p2:((p1-p0)[0]*(p2-p1)[1]-(p1-p0)[1]*(p2-p1)[0])/max(math.dist(p0,p1),.5)**3*2/3
+        pen=[(kv(B[i][4],B[i][3],B[i][2])*-1-kv(B[i+1][1],B[i+1][2],B[i+1][3]))*L*WK for i in range(N-1)]
+        return np.r_[(C2-Q).ravel(),pen]
     S=least_squares(r,x0,max_nfev=120)
     b=build(S.x,N,Q[0],Q[-1]);C=np.vstack([pts(s) for s in b]);
     return b,max(tr.query(C)[0].max(),cKDTree(C).query(Q)[0].max())
