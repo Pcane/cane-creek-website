@@ -1,0 +1,31 @@
+CIRCLE ROSE, THIN VERSION - RUN SHEET (Dec 30 2026)
+Same face as version 3. Frame 0.445" wet (about 0.41" fired). Deepest cut 0.530".
+Block 10.25 x 10.25 x 3.5". All lifts are 0.3" above the block top.
+NOT YET CUT. Checked on the computer only.
+
+DO NOT use the old "CR3 A" files. They lift 0.75".
+
+BEFORE THE FIRST CUT
+[ ] $$ shows $112=300  $122=10  $1=255
+[ ] G20
+[ ] XY zero at the center of the block. Set it once, never again.
+[ ] Clamps more than 3.5" from center, and nothing taller than the block near the cut.
+[ ] Z must be able to rise 0.3" above the block top.
+[ ] Router dial 18,000. Router is switched on by hand.
+
+BIT 1: SpeTool M02002 (1/4" ball)
+[ ] Zero Z on the block TOP, beside the pocket (X4.0 Y0)
+[ ] 1 pocket     about 20 min   floor should measure 0.288" deep (0.285 to 0.291)
+[ ] 2 rough      about 50 min   same zero, do not re-zero
+    If the pocket is too deep, STOP before file 2.
+
+BIT 2: SpeTool W01004 (2 mm tapered ball)
+[ ] At least 0.65" of bit showing below the collet nut
+[ ] Zero Z on the block TOP again, same spot
+[ ] 3 rough      about 1 h 10 min
+[ ] 4 finish     about 4 h 10 min   same zero, do not re-zero
+
+Run them in order 1, 2, 3, 4. Files 2, 3 and 4 start down inside the pocket,
+so running one out of order plunges into solid plaster.
+Watch the first few minutes of every file.
+Total about 6 1/2 hours of cutting, likely a little more.
