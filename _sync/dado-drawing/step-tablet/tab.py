@@ -10,12 +10,22 @@ def box(cx,cy,w,h,r=.03):            # signed distance, negative inside
 H=np.zeros((N,N))
 def well(cx,cy,w,h,dep):              # sloped wall, about 15 to 25 degrees of draft
     global H;H=np.minimum(H,-dep*ss(0,.012+.28*dep,-box(cx,cy,w,h)))
-W=.30;gap=.085;hh_=.50;dep=[.01,.02,.03,.04,.05,.06,.07,.08,.09,.10]
-xs=[-.92+W/2+(i%5)*(W+gap) for i in range(10)];ys=[.67]*5+[.085]*5
+W=.30;gap=.085;hh_=.42;dep=[.01,.02,.03,.04,.05,.06,.07,.08,.09,.10]
+xs=[-.92+W/2+(i%5)*(W+gap) for i in range(10)];ys=[.71]*5+[.205]*5
 for x,y_,d in zip(xs,ys,dep): well(x,y_,W,hh_,d)
-well(-.3275,-.57,1.185,.70,.035)      # wide flat floor, raised-line depth
-well(.6275,-.57,.585,.70,.20)         # pocket with one soft rounded mound, for slopes
-mr=np.hypot((X-.6275)/.235,(Y+.57)/.29);H=np.where(mr<1,np.maximum(H,-.20+.20*np.cos(np.clip(mr,0,1)*np.pi/2)**1.3),H)
+cy_=-.505;hy=.83
+well(-.5775,cy_,.685,hy,.035)       # wide flat floor, raised-line depth
+PXc=.385;well(PXc,cy_,1.07,hy,.20)
+ANG=[20,25.5,45,59,33];DD=np.array([.20/np.tan(np.radians(a)) for a in ANG])
+def poly(rot):
+    q=np.radians(rot+72*np.arange(5));n_=np.stack([np.cos(q),np.sin(q)],1);V=[]
+    for k in range(5): V.append(np.linalg.solve(np.stack([n_[k],n_[(k+1)%5]]),[DD[k],DD[(k+1)%5]]))
+    return n_,np.array(V)
+best=min(range(0,360,2),key=lambda a:max(np.ptp(poly(a)[1][:,0])/.96,np.ptp(poly(a)[1][:,1])/.72));nn,VV=poly(best)
+sc=min(1,.90/np.ptp(VV[:,0]),.67/np.ptp(VV[:,1]));VV=VV*sc;pk=np.array([PXc,cy_])-(VV.max(0)+VV.min(0))/2;HT=.20*sc
+print('rot',best,'scale %.2f'%sc,'bbox',np.ptp(VV,axis=0).round(2),'height %.3f'%HT)
+pyr=HT-np.max([((X-pk[0])*a+(Y-pk[1])*b)*np.tan(np.radians(g)) for (a,b),g in zip(nn,ANG)],0);pyr=np.minimum(pyr,HT-.004)
+H=np.where(pyr>0,np.maximum(H,-.20+pyr),H)
 e=1-np.maximum(np.abs(X),np.abs(Y));H=G(H,P*.005)-.03*(1-ss(0,.03,e));np.save('tablet.npy',H)
 Z=np.pad(H[1::3,1::3]+.19,60,mode='edge');D=np.interp(G(mod.predict(F(Z).reshape(-1,8)).reshape(Z.shape),4),QP,QR)[60:-60,60:-60];D=zoom(D,3,order=1)[:N,:N]
 gy,gx=np.gradient(H*P);nz=1/np.sqrt(1+gx**2+gy**2);L=np.array([-.45,.55,.75]);L/=np.linalg.norm(L)
@@ -27,15 +37,19 @@ d.text((50,28),'Glaze step tablet, 2 x 2 inch test tile',font=f(58,1),fill=C)
 d.text((50,104),'Celadon forecast. Depths are fired inches.',font=f(34),fill=C)
 ox,oy=50,235;Wd.paste(t,(ox,oy))
 for x,y_,v in zip(xs,ys,dep): d.text((ox+(x+1)*P,oy+(1-y_-hh_/2-.0425)*P),'%.2f"'%v,font=f(32,1),fill=C,anchor='mm')
-d.text((ox+(-.3275+1)*P,oy+N+32),'Flat floor: 0.035"',font=f(36,1),fill=C,anchor='mm');d.text((ox+(.6275+1)*P,oy+N+32),'0 to 0.20" slope',font=f(36,1),fill=C,anchor='mm')
+d.text((ox+(-.5775+1)*P,oy+N+32),'Flat floor: 0.035"',font=f(33,1),fill=C,anchor='mm');d.text((ox+(PXc+1)*P,oy+N+32),'Five slopes, 0.20" pocket',font=f(33,1),fill=C,anchor='mm')
 x0=1500;y=190;d.text((x0,y),'The mold, each side',font=f(42,1),fill=C);S=680;y+=65;u=S/7
 d.rectangle((x0,y,x0+S,y+S),fill=(232,226,214),outline=C,width=3);q=int(2.19*u);o=(7-2*2.19-.6)/2
 for i in range(4): Wd.paste(t.convert('L').convert('RGB').transpose(Image.FLIP_LEFT_RIGHT).resize((q,q),Image.LANCZOS),(int(x0+(o+i%2*(2.19+.6))*u),int(y+(o+i//2*(2.19+.6))*u)))
 d.text((x0,y+S+14),'7 x 7 x 3" block. Four cavities, 2.19" each.',font=f(28),fill=C);d.text((x0,y+S+52),'About 1" of plaster outside, 0.6" between.',font=f(28),fill=C)
-y+=S+130;d.text((x0,y),'Deep row from the side',font=f(42,1),fill=C);d.text((x0,y+56),'(height drawn 4 times bigger)',font=f(28),fill=C)
-row=H[int((1-.085)*P)];k=S/2;pts=[(x0+(a+1)*k,y+150-v*k*4) for a,v in zip(c[::6],row[::6])]
-d.polygon(pts+[(x0+S,y+340),(x0,y+340)],fill=(196,178,150),outline=C)
+y+=S+120;d.text((x0,y),'The five-sided peak',font=f(42,1),fill=C);d.text((x0,y+54),'Each side slopes at its own angle',font=f(28),fill=C)
+k=430;ctr=np.array([x0+S/2,y+290]);mid=(VV.max(0)+VV.min(0))/2;T_=lambda p:(ctr[0]+(p[0]-mid[0])*k,ctr[1]-(p[1]-mid[1])*k)
+o_=T_((0,0))
+for i_ in range(5):
+    p1,p2=VV[i_-1],VV[i_];g=(ANG[i_]-20)/39;d.polygon([o_,T_(p1),T_(p2)],fill=(int(226-70*g),int(212-80*g),int(186-88*g)),outline=C)
+for i_ in range(5):
+    p1,p2=VV[i_-1],VV[i_];m_=(p1+p2)/2;t_='%d\u00b0'%round(ANG[i_]);ins=ANG[i_]<40;q_=m_*.62 if ins else m_+nn[i_]*.075;d.text(T_(q_),t_,font=f(32,1),fill=C,anchor='mm')
 Wd.save('glaze-step-tablet.jpg',quality=92)
 for x,y_,v in zip(xs,ys,dep): i=int((1-y_)*P);j=int((x+1)*P);print(v,'floor %.3f'%H[i,j],'dens %.2f'%D[i,j])
-print('flat',H[int(1.57*P),int(.6725*P)],D[int(1.57*P),int(.6725*P)],H.min(),H.max())
+print('min',H.min())
 v=15/(10.25**2*3.5);print('plaster 7x7x3',v*147,v*147*.7,'6.5',v*126.75,v*126.75*.7)
