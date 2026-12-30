@@ -10,9 +10,9 @@ def box(cx,cy,w,h,r=.03):            # signed distance, negative inside
 H=np.zeros((N,N))
 def well(cx,cy,w,h,dep):              # sloped wall, about 15 to 25 degrees of draft
     global H;H=np.minimum(H,-dep*ss(0,.012+.28*dep,-box(cx,cy,w,h)))
-W=.30;gap=.085;dep=[.02,.04,.06,.08,.10];xs=[-.92+W/2+i*(W+gap) for i in range(5)]
+W=.245;gap=.074;dep=[.01,.02,.03,.04,.06,.10];xs=[-.92+W/2+i*(W+gap) for i in range(6)]
 for x,d in zip(xs,dep): well(x,.645,W,.55,d)
-well(.62,-.39,.60,1.06,.06)           # wide well, same depth as step 3
+well(.62,-.39,.60,1.06,.06)           # wide well, same depth as step 5
 well(-.32,-.39,1.20,1.06,.10)         # pocket the flower sits in
 fx,fy=-.32,-.39;r=np.hypot(X-fx,Y-fy);A=np.arctan2(Y-fy,X-fx);R=.475
 T=np.full_like(H,-.10);U=np.zeros_like(H,bool)
@@ -35,13 +35,13 @@ Wd=Image.new('RGB',(2250,1700),(250,248,243));d=ImageDraw.Draw(Wd)
 d.text((50,28),'Glaze step tablet, 2 x 2 inch test tile',font=f(58,1),fill=C)
 d.text((50,104),'Celadon forecast. Depths are fired inches.',font=f(34),fill=C)
 ox,oy=50,235;Wd.paste(t,(ox,oy))
-for x,v in zip(xs,dep): d.text((ox+(x+1)*P,oy-34),'%.2f"'%v,font=f(38,1),fill=C,anchor='mm')
+for x,v in zip(xs,dep): d.text((ox+(x+1)*P,oy-34),'%.2f"'%v,font=f(36,1),fill=C,anchor='mm')
 d.text((ox+(fx+1)*P,oy+N+32),'Flower: how it breaks',font=f(36,1),fill=C,anchor='mm');d.text((ox+(.62+1)*P,oy+N+32),'Wide: 0.06"',font=f(36,1),fill=C,anchor='mm')
 x0=1500;y=190;d.text((x0,y),'The mold, each side',font=f(42,1),fill=C);S=680;y+=65;u=S/7
 d.rectangle((x0,y,x0+S,y+S),fill=(232,226,214),outline=C,width=3);q=int(2.19*u);o=(7-2*2.19-.6)/2
 for i in range(4): Wd.paste(t.convert('L').convert('RGB').transpose(Image.FLIP_LEFT_RIGHT).resize((q,q),Image.LANCZOS),(int(x0+(o+i%2*(2.19+.6))*u),int(y+(o+i//2*(2.19+.6))*u)))
 d.text((x0,y+S+14),'7 x 7 x 3" block. Four cavities, 2.19" each.',font=f(28),fill=C);d.text((x0,y+S+52),'About 1" of plaster outside, 0.6" between.',font=f(28),fill=C)
-y+=S+130;d.text((x0,y),'The five steps from the side',font=f(42,1),fill=C);d.text((x0,y+56),'(height drawn 4 times bigger)',font=f(28),fill=C)
+y+=S+130;d.text((x0,y),'The six steps from the side',font=f(42,1),fill=C);d.text((x0,y+56),'(height drawn 4 times bigger)',font=f(28),fill=C)
 row=H[int((1-.645)*P)];k=S/2;pts=[(x0+(a+1)*k,y+150-v*k*4) for a,v in zip(c[::6],row[::6])]
 d.polygon(pts+[(x0+S,y+340),(x0,y+340)],fill=(196,178,150),outline=C)
 Wd.save('glaze-step-tablet.jpg',quality=92)
