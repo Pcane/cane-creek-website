@@ -211,3 +211,12 @@ footer a { text-decoration: none; }
 .grid.center .card { width: calc((100% - 2 * var(--g)) / 3 - 0.1px); }
 @media (max-width: 1000px) { .grid.center .card { width: calc((100% - var(--g)) / 2 - 0.1px); } }
 @media (max-width: 620px) { .grid.center .card { width: 100%; } }
+
+/* Home: first paragraph beside a close picture of the glaze */
+.intro .lede:has(.glaze-lead) { max-width: var(--max); }
+.intro .lede > p { max-width: 36em; }
+.glaze-lead { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; margin-bottom: clamp(32px, 5vw, 64px); }
+.glaze-lead img { width: 100%; height: auto; display: block; }
+@media (max-width: 860px) { .glaze-lead { grid-template-columns: 1fr; } }
+/* Hero line breaks in two so it stays off the tile */
+@media (min-width: 861px) { .hero-text p { max-width: 23em; margin-left: auto; } }
