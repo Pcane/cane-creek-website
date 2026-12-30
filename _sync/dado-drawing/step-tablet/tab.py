@@ -14,8 +14,8 @@ W=.30;gap=.085;hh_=.50;dep=[.01,.02,.03,.04,.05,.06,.07,.08,.09,.10]
 xs=[-.92+W/2+(i%5)*(W+gap) for i in range(10)];ys=[.67]*5+[.085]*5
 for x,y_,d in zip(xs,ys,dep): well(x,y_,W,hh_,d)
 well(-.3275,-.57,1.185,.70,.035)      # wide flat floor, raised-line depth
-well(.6275,-.57,.585,.70,.10)         # pocket with one soft rounded mound, for slopes
-mr=np.hypot((X-.6275)/.235,(Y+.57)/.29);H=np.where(mr<1,np.maximum(H,-.10+.10*np.cos(np.clip(mr,0,1)*np.pi/2)**1.3),H)
+well(.6275,-.57,.585,.70,.20)         # pocket with one soft rounded mound, for slopes
+mr=np.hypot((X-.6275)/.235,(Y+.57)/.29);H=np.where(mr<1,np.maximum(H,-.20+.20*np.cos(np.clip(mr,0,1)*np.pi/2)**1.3),H)
 e=1-np.maximum(np.abs(X),np.abs(Y));H=G(H,P*.005)-.03*(1-ss(0,.03,e));np.save('tablet.npy',H)
 Z=np.pad(H[1::3,1::3]+.19,60,mode='edge');D=np.interp(G(mod.predict(F(Z).reshape(-1,8)).reshape(Z.shape),4),QP,QR)[60:-60,60:-60];D=zoom(D,3,order=1)[:N,:N]
 gy,gx=np.gradient(H*P);nz=1/np.sqrt(1+gx**2+gy**2);L=np.array([-.45,.55,.75]);L/=np.linalg.norm(L)
@@ -27,7 +27,7 @@ d.text((50,28),'Glaze step tablet, 2 x 2 inch test tile',font=f(58,1),fill=C)
 d.text((50,104),'Celadon forecast. Depths are fired inches.',font=f(34),fill=C)
 ox,oy=50,235;Wd.paste(t,(ox,oy))
 for x,y_,v in zip(xs,ys,dep): d.text((ox+(x+1)*P,oy+(1-y_-hh_/2-.0425)*P),'%.2f"'%v,font=f(32,1),fill=C,anchor='mm')
-d.text((ox+(-.3275+1)*P,oy+N+32),'Flat floor: 0.035"',font=f(36,1),fill=C,anchor='mm');d.text((ox+(.6275+1)*P,oy+N+32),'Soft slope',font=f(36,1),fill=C,anchor='mm')
+d.text((ox+(-.3275+1)*P,oy+N+32),'Flat floor: 0.035"',font=f(36,1),fill=C,anchor='mm');d.text((ox+(.6275+1)*P,oy+N+32),'0 to 0.20" slope',font=f(36,1),fill=C,anchor='mm')
 x0=1500;y=190;d.text((x0,y),'The mold, each side',font=f(42,1),fill=C);S=680;y+=65;u=S/7
 d.rectangle((x0,y,x0+S,y+S),fill=(232,226,214),outline=C,width=3);q=int(2.19*u);o=(7-2*2.19-.6)/2
 for i in range(4): Wd.paste(t.convert('L').convert('RGB').transpose(Image.FLIP_LEFT_RIGHT).resize((q,q),Image.LANCZOS),(int(x0+(o+i%2*(2.19+.6))*u),int(y+(o+i//2*(2.19+.6))*u)))
