@@ -1,0 +1,8 @@
+TEST POCKET for a raised-line tile, in the old test block. Dec 31, 2026
+6.72 square, .445 deep, in the center. Bit: SpeTool M02002 for both.
+1. Do NOT home and do NOT reset X or Y. The machine still knows the center.
+2. Put in the M02002. Touch off Z on the faced top with paper. Set Z zero.
+3. Router ON. Run POCKET 1 rough.
+4. Router off. Measure both back gaps. Vacuum. Do not touch Z zero.
+5. Router ON. Run POCKET 2 finish.
+6. Router off. Gaps again. Measure the depth in all four corners. Target .445
