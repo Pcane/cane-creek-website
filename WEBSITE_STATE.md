@@ -1,34 +1,30 @@
-# WEBSITE_STATE.md — Cane Creek Tile Co. Website
+# Website state — thehandmadetile.com
 
-Last updated: June 2026 — founding document
+Last updated: Dec 31, 2026. Start here for any website work.
 
-## Live site
-thehandmadetile.com — deployed on Netlify, auto-deploy from GitHub repo Pcane/cane-creek-website
+## Where things are
+- **Live site:** a "coming soon" page only (branch `main`, since Nov 24, 2026). Netlify deploys `main` by itself.
+- **The new site:** branch **`redesign`**. Not live. **Work only here. Never touch `main` until Peter says to go live.**
+- **Private preview Peter looks at:** Claude artifact 95fe2cd5-5d0f-44bc-95a8-5cdf33afaf3b. After a change, push to `redesign`, then update the preview with only the files that changed.
+- **Approved wording:** Claude Project "The App Suite", doc `claude/website-copy.md`. Don't change words without Peter's OK.
+- **Adobe drawings to website pictures:** `_sync/README.md`.
+- Other things kept in `_sync` (drawings, cutting files) are not part of the site. Leave `_sync` out when going live.
 
-## DNS
-Migrated via GoDaddy. Working correctly.
+## Pages built
+- Home. Hero: "Handmade Tile", a still photo for now, at the page width with no frame.
+- Eight designs: Geometric, Circle Rose, Thistle, Leaf & Flower, Poppy, Three Flowers, Dogwood, Vienna Leaf. Each page shows the tile, then its own walls and field tile.
+- Field tile, Dados & Wall Panels, Kitchens, Thank you.
 
-## Current state
-- Homepage: live
-- Inner pages: NOT BUILT
-- Contact form: Formspree integration NOT wired up
+## Not done
+1. Real photographs of tiles and panels. Most wall pictures are drawings. Counts are in the project's `claude/TO-DO-LIST.md`, item 2.
+2. A calm, slow opening shot to replace the hero still, and a narrated "how our tiles are made" video. Peter shoots both.
+3. Photograph both roses together with room for words; check the celadon color on screen against the tile.
+4. Lettering: Harrington was tried and Peter wasn't sure. He is looking for 1800s lettering.
+5. Three Flowers leaf tile: version B shown for now; not settled.
+6. Vienna Leaf: a working name.
+7. Test the contact form before going live.
 
-## Brand
-- Aesthetic: Arts and Crafts, Art Nouveau, Vienna Secession, Jugendstil
-- Voice: direct, confident, craftsman — not precious
-- Audience: architects and interior designers (not end consumers)
-- Peter is the sole maker, Alamance County NC
-- Suzie handles billing and administration
-
-## Pending work
-1. Wire Formspree contact form on homepage
-2. Build inner pages — likely: Gallery, Process, About, Contact
-3. Peter to supply photos and copy direction for inner pages
-
-## Tech stack
-Plain HTML/CSS/JS only. No frameworks. Same as rest of the Cane Creek stack.
-
-## Notes
-- Do not make copy changes without Peter approving the text
-- All pages must be mobile responsive
-- Keep Arts and Crafts aesthetic — no modern minimalist drift
+## Before going live
+- The words about thick, clear relief glazes (home page, first paragraph, and the Circle Rose page) must be true, or be changed.
+- Peter approves the first paragraph's final wording.
+- Don't use the Alamy photo of the blue flower tile.
