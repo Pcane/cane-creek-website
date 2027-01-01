@@ -74,7 +74,7 @@
     ['compass-flower', 'Compass Flower', 'dado-compass-flower', 'compass-flower.html#wall-compass-flower'],
     ['poppy', 'Poppy with cream field', 'dado-poppy-cream', 'poppy.html#wall-cream'],
     ['dogwood', 'Dogwood, checkerboard', 'dado-dogwood-checkerboard', 'dogwood.html#wall-dogwood-checkerboard'],
-    ['geometric', 'Geometric in corn yellow', 'dado-geometric-corn', 'geometric.html#wall-geometric-corn'],
+    ['geometric', 'Geometric with oatmeal', 'dado-geometric-oatmeal', 'geometric.html#wall-geometric-oatmeal'],
     ['poppy', 'Poppy with green field', 'dado-poppy-green', 'poppy.html#wall-green'],
     ['dogwood', 'Dogwood, flower and leaf', 'dado-dogwood-leaves', 'dogwood.html#wall-dogwood-leaves']
   ], kitchens: [

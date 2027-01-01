@@ -9,6 +9,19 @@ ART=cv2.warpPerspective(P,cv2.getPerspectiveTransform(c,np.float32([[0,0],[1000,
 L=ART.mean(2)
 low=(G(L,170)+G(L,170)[:,::-1]+G(L,170)[::-1]+G(L,170)[::-1,::-1])/4; ART*=np.clip(low/G(L,170),.6,1.9)[...,None]   # even out the light from the photo
 ART=np.clip(ART*.97,0,235)
+def clean(A):
+    # The white patches in the corner pockets are cement that got on the tile (Peter, Dec 31), not glaze. Tint them to the glaze around them, keeping the relief.
+    A=np.clip(A,0,255).astype(np.float32);b,g,r=A[...,0],A[...,1],A[...,2];V=A.max(2)
+    y,x=np.mgrid[0:1000,0:1000];X=np.minimum(x,999-x);Y=np.minimum(y,999-y)
+    zone=G(((X<445)&(Y<445)&((X<172)|(Y<188))).astype(np.float32),5)
+    w=np.clip((V-118)/45,0,1)*np.clip((95-(r-b))/45,0,1)*zone
+    ys=(V>118)&(r-b>45); K=ys.astype(np.float32)[...,None]; near=G(A*K,16)/(G(K[...,0],16)[...,None]+.02)   # glaze color close by
+    near=near*.75+hx('#85592c')*.25
+    low=G(V,9); line=np.clip((V-low)/45,0,1)[...,None]                # narrow bright lines stay a little lighter
+    t=near*(.80+.0*line)*(1-line)+hx('#b79a68')*line
+    t*=np.clip(V/190,.75,1.05)[...,None]
+    w=G(w,1.2)[...,None]; return A*(1-w)+t*w
+RAW=ART;ART=clean(ART)
 VAR=[ART,ART[:,::-1],ART[::-1,::-1],ART[::-1]]
 SLATE,RUST,BROWN,OAT,GROUT='#6e7a74','#8a5626','#553216','#dccfb4','#a69c88'
 def noise(w,h,s): n=G(rng.normal(0,1,(h//s+3,w//s+3)),1.8);return cv2.resize(n/n.std(),(w,h),interpolation=cv2.INTER_CUBIC)
@@ -37,5 +50,16 @@ OPT={'1':[(2,SLATE,0,RUST),(6,'art',0),(1,SLATE,0,RUST)]+F(SLATE,RUST)+[(6,SLATE
 WARM='#67401f'   # brown like the strip at the bottom of the picture (Peter, Dec 31)
 OPT['3A']=[(2,SLATE,0,RUST),(6,'art',0),(1,WARM,0)]+F(OAT)+[(6,SLATE,0,RUST)]
 OPT['3B']=[(2,SLATE,0,RUST),(6,'art',0),(1,WARM,0)]+F(OAT)+[(6,SLATE,0,RUST),(1,WARM,0)]
-if __name__=='__main__':
-    for k,r in OPT.items(): print(k,'height',sum(c[0]+.1875 for c in r)); cv2.imwrite(f'/tmp/geo{k}.png',wall(r))
+def sheet(n,inch,col,brk=None):   # field tile card picture
+    k=800;g=22;tw=k-g;px=tw/6;h=int(round(inch*px));I=np.ones((1584,1584,3),np.float32)*hx(GROUT);y=10;r=0
+    while y<1584:
+        for i in range(-1,3):
+            x=i*k+g//2-(r%2)*(inch<6)*k//2;a,e=max(0,x),min(1584,x+tw)
+            if e>a:
+                u=int(6*PX*S);T=cv2.resize(plain(u,int(inch*PX*S),col,brk),(tw,h),interpolation=cv2.INTER_CUBIC);f=min(h,1584-y);I[y:y+f,a:e]=T[:f,a-x:e-x]
+        y+=h+g;r+=1
+    cv2.imwrite(f'img/{n}.jpg',cv2.resize(np.clip(I,0,255),(792,792),interpolation=cv2.INTER_AREA).round().astype(np.uint8),[1,90])
+if __name__=='__main__':   # Peter chose 1 and 3B on Dec 31, 2026
+    for n,k in (('geometric','1'),('geometric-oatmeal','3B')):
+        w=wall(OPT[k]);cv2.imwrite(f'img/dado-{n}.jpg',w,[1,90]);cv2.imwrite(f'img/small-dado-{n}.jpg',cv2.resize(w[200:],(720,630),interpolation=cv2.INTER_AREA),[1,86])
+    sheet('field-slate-3x6',3,SLATE,RUST);sheet('field-oatmeal-3x6',3,OAT);sheet('field-brown-1x6',1,WARM)

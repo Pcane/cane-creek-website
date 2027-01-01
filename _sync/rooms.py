@@ -6,6 +6,11 @@ hx=lambda h:np.array([int(h[i:i+2],16) for i in(5,3,1)],np.float32)
 G=lambda a,s:cv2.GaussianBlur(a.astype(np.float32),(0,0),s)
 rng=np.random.default_rng(7)
 s=open('_sync/dado-drawing/kitchen.py').read(); exec(s[s.index('S=2;PX='):s.index("g=6.1875")])
+sys.path.insert(0,'_sync/dado-drawing/geometric-slate'); import pictures as GS
+flat=tileimg
+def tileimg(w,h,col,v=.03):  # the Geometric slate glaze breaks to rust at the edges
+    if col!=GS.SLATE: return flat(w,h,col,v)
+    return cv2.resize(GS.plain(int(w*GS.PX*2),int(h*GS.PX*2),col,GS.RUST),(int(round(w*P)),int(round(h*P))),interpolation=cv2.INTER_AREA)
 g=6.1875
 PIC={'green':'poppy-green','cream':'poppy-cream','panel':'poppy-panel','dogwood':'dogwood-frames'}
 def dado(k): return cv2.imread(f"img/dado-{PIC.get(k,k)}.jpg").astype(np.float32)
@@ -30,7 +35,7 @@ K={'thistle':([tiles('thistle',2.1875)],BR,CREAM,'#a89c84',2),
  'dogwood':([tiles('dogwood',2.1875)],'#178a48',PUTTY,'#d8d0c0',2),
  'compass-flower':([tiles('compass-flower',3.375)],GO,TAN,'#a89c84',2),
  'three-flowers':([tiles('three-flowers',2.1875),tiles('three-flowers',2.1875+g)],OL,SAGE,'#cfd0c2',0),
- 'geometric':([tiles('geometric',2.1875)],'#8f5c16',GR,'#a89c84',2),
+ 'geometric':([tiles('geometric',2.1875)],GS.WARM,GS.SLATE,GS.GROUT,2),
  'vienna-leaf':([tiles('vienna-leaf',2.1875),tiles('vienna-leaf',2.1875+g)],GR,'#bdbaaf','#8f8a7c',0)}
 def draw(k):
     R,liner,fc,gr,under=K[k]; hb=len(R)*g+2*1.1875
