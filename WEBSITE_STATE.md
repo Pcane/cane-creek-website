@@ -16,6 +16,7 @@ Last updated: Dec 31, 2026. Start here for any website work.
 - Every design page has "Similar dados" under its walls and "Similar tiles" at the foot of the page: three others each, each a link, and not the ones the visitor has already seen or opened until the new ones run out (Peter's idea, Dec 31, 2026). Both lists are at the end of `js/site.js`; for a new design add a line to each and the small pictures.
 - Each "Enquire" button starts the contact message with what the visitor was looking at, using `?about=` in the link.
 - Every dado has a parts list, "What you need for 10 feet of wall" (Peter's OK, Dec 31, 2026). Change rows only in `_sync/dado_parts.py` and run it; it updates both pages and the height.
+- Order on a tile page (Peter, Dec 31, 2026): tile, big dado, Similar dados, kitchen, Similar kitchens, field tile, Similar tiles. Pictures: `_sync/rooms.py`. Geometric has no kitchen: Peter sees it as a fireplace tile.
 - Field tile, Dados & Wall Panels, Kitchens, Thank you.
 
 ## Not done

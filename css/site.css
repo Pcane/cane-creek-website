@@ -244,3 +244,17 @@ footer a { text-decoration: none; }
 .parts th:last-child, .parts td:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
 .alt .parts th, .alt .parts td { border-color: #d6c9b2; }
 .dado .parts-note { font-size: 0.95rem; color: var(--mid); margin-bottom: 26px; }
+
+/* Tile pages: the wall and kitchen pictures run the full width, with the words and parts list below */
+.product.big { grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.6vw, 36px) clamp(32px, 5vw, 72px); }
+.product.big > img, .alt .dado.big > img { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: auto; }
+.product.big > .specs { margin: 0; }
+.product.big > div > .specs { margin: 20px 0 0; }
+.product.big > div > .btn { margin-top: 24px; }
+.product.big .specs + .btn { margin-top: 24px; }
+@media (max-width: 860px) {
+  .product.big { grid-template-columns: 1fr; }
+  .dado.big > img, .alt .dado.big > img { aspect-ratio: 1; object-fit: cover; object-position: 50% 100%; }
+  #kitchen .big > img, .big[id] > img[src*="kitchen-"] { aspect-ratio: 1; object-position: 50% 50%; }
+}
+.gallery .caption { font-size: 0.95rem; color: var(--mid); }

@@ -43,6 +43,10 @@
   document.querySelectorAll('.thumbs button').forEach(function (b) {
     b.addEventListener('click', function () {
       main.src = b.dataset.src; main.alt = b.querySelector('img').alt;
+      // A picture that needs words, such as an old catalog page, carries its own caption
+      var cap = document.querySelector('.gallery .caption');
+      if (!cap) { cap = document.createElement('p'); cap.className = 'caption'; main.after(cap); }
+      cap.textContent = b.dataset.caption || ''; cap.hidden = !b.dataset.caption;
       document.querySelectorAll('.thumbs button').forEach(function (x) { x.classList.remove('on'); });
       b.classList.add('on');
     });
@@ -54,8 +58,8 @@
   if (t) t.click();
 })();
 
-// "Similar dados" and "Similar tiles" on the design pages: three others, each a link, not repeating what the visitor has already seen.
-// To add a design: add a line to each list, and small pictures named img/small-<picture>.jpg (dados 720x630, tiles 700x700)
+// "Similar dados", "Similar kitchens" and "Similar tiles" on the design pages: three others, each a link, not repeating what the visitor has already seen.
+// To add a design: add a line to each list, and small pictures named img/small-<picture>.jpg (dados and kitchens 720x630, tiles 700x700)
 (function () {
   // design page, name, picture, link
   var lists = { dados: [
@@ -73,6 +77,15 @@
     ['geometric', 'Geometric in corn yellow', 'dado-geometric-corn', 'geometric.html#wall-geometric-corn'],
     ['poppy', 'Poppy with green field', 'dado-poppy-green', 'poppy.html#wall-green'],
     ['dogwood', 'Dogwood, flower and leaf', 'dado-dogwood-leaves', 'dogwood.html#wall-dogwood-leaves']
+  ], kitchens: [
+    ['leaf-flower', 'Leaf & Flower', 'kitchen-pond', 'leaf-flower.html#kitchen'],
+    ['thistle', 'Thistle', 'kitchen-thistle', 'thistle.html#kitchen'],
+    ['poppy', 'Poppy', 'kitchen-poppy', 'poppy.html#kitchen'],
+    ['circle-rose', 'Circle Rose', 'kitchen-circle-rose', 'circle-rose.html#kitchen'],
+    ['compass-flower', 'Compass Flower', 'kitchen-compass-flower', 'compass-flower.html#kitchen'],
+    ['dogwood', 'Dogwood', 'kitchen-dogwood', 'dogwood.html#kitchen'],
+    ['three-flowers', 'Three Flowers', 'kitchen-three-flowers', 'three-flowers.html#kitchen'],
+    ['vienna-leaf', 'Vienna Leaf', 'kitchen-vienna-leaf', 'vienna-leaf.html#kitchen']
   ], tiles: [
     ['geometric', 'Geometric', 'geometric', 'geometric.html'],
     ['thistle', 'Thistle', 'thistle', 'thistle.html'],
@@ -85,7 +98,7 @@
     ['compass-flower', 'Compass Flower', 'compass-flower', 'compass-flower.html']
   ] };
   // What this visitor has already been shown, oldest first, and the design pages they have opened (this visit only)
-  var seen = { dados: [], tiles: [], opened: [] };
+  var seen = { dados: [], kitchens: [], tiles: [], opened: [] };
   try { seen = Object.assign(seen, JSON.parse(sessionStorage.getItem('similar') || '{}')); } catch (e) {}
   function note(list, key) {
     seen[list] = seen[list].filter(function (k) { return k !== key; }).concat(key);
