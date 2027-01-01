@@ -34,6 +34,8 @@ F=lambda c,b=None:[(3,c,r%2,b) for r in range(6)]
 OPT={'1':[(2,SLATE,0,RUST),(6,'art',0),(1,SLATE,0,RUST)]+F(SLATE,RUST)+[(6,SLATE,0,RUST)],
      '2':[(2,BROWN,0),(6,'art',0),(1,BROWN,0)]+F(SLATE)+[(6,BROWN,0)],
      '3':[(2,SLATE,0,RUST),(6,'art',0),(1,SLATE,0,RUST)]+F(OAT)+[(6,SLATE,0,RUST)]}
+WARM='#67401f'   # brown like the strip at the bottom of the picture (Peter, Dec 31)
+OPT['3A']=[(2,SLATE,0,RUST),(6,'art',0),(1,WARM,0)]+F(OAT)+[(6,SLATE,0,RUST)]
+OPT['3B']=[(2,SLATE,0,RUST),(6,'art',0),(1,WARM,0)]+F(OAT)+[(6,SLATE,0,RUST),(1,WARM,0)]
 if __name__=='__main__':
-    print('height',sum(r[0]+.1875 for r in OPT['1']))
-    for k,r in OPT.items(): cv2.imwrite(f'/tmp/geo{k}.png',wall(r))
+    for k,r in OPT.items(): print(k,'height',sum(c[0]+.1875 for c in r)); cv2.imwrite(f'/tmp/geo{k}.png',wall(r))
