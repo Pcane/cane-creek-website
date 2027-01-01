@@ -12,7 +12,8 @@ Last updated: Dec 31, 2026. Start here for any website work.
 
 ## Pages built
 - Home. Hero: "Handmade Tile", a still photo for now, at the page width with no frame.
-- Nine designs: Geometric, Circle Rose, Thistle, Leaf & Flower, Poppy, Three Flowers, Dogwood, Vienna Leaf, Compass Flower (added Dec 31, 2026 as a placeholder; its wording is a draft Peter has not approved; pictures come from `_sync/dado-drawing/compass-flower/pictures.py`). Each page shows the tile, then its own walls and field tile.
+- Nine designs: Geometric, Circle Rose, Thistle, Leaf & Flower, Poppy, Three Flowers, Dogwood, Vienna Leaf, Compass Flower (added Dec 31, 2026 as a placeholder; Peter approved the wording; pictures come from `_sync/dado-drawing/compass-flower/pictures.py`). Each page shows the tile, then its own walls and field tile.
+- Every design page has "Similar dados" under its walls and "Similar tiles" at the foot of the page: three others each, each a link, and not the ones the visitor has already seen or opened until the new ones run out (Peter's idea, Dec 31, 2026). Both lists are at the end of `js/site.js`; for a new design add a line to each and the small pictures.
 - Field tile, Dados & Wall Panels, Kitchens, Thank you.
 
 ## Not done

@@ -53,3 +53,65 @@
   var t = location.hash && document.querySelector('.thumbs button[data-color="' + location.hash.slice(1) + '"]');
   if (t) t.click();
 })();
+
+// "Similar dados" and "Similar tiles" on the design pages: three others, each a link, not repeating what the visitor has already seen.
+// To add a design: add a line to each list, and small pictures named img/small-<picture>.jpg (dados 720x630, tiles 700x700)
+(function () {
+  // design page, name, picture, link
+  var lists = { dados: [
+    ['poppy', 'Poppy panels', 'dado-poppy-panel', 'poppy.html#wall-panel'],
+    ['thistle', 'Thistle', 'dado-thistle', 'thistle.html#wall-thistle'],
+    ['dogwood', 'Dogwood, tall frames', 'dado-dogwood-frames', 'dogwood.html#wall-dogwood'],
+    ['circle-rose', 'Circle Rose', 'dado-circle-rose', 'circle-rose.html#wall-circle-rose'],
+    ['vienna-leaf', 'Vienna Leaf', 'dado-vienna-leaf', 'vienna-leaf.html#wall-vienna-leaf'],
+    ['leaf-flower', 'Leaf & Flower', 'dado-leaf-flower', 'leaf-flower.html#dado'],
+    ['three-flowers', 'Three Flowers', 'dado-three-flowers', 'three-flowers.html#wall-three-flowers'],
+    ['geometric', 'Geometric', 'dado-geometric', 'geometric.html#wall-geometric'],
+    ['compass-flower', 'Compass Flower', 'dado-compass-flower', 'compass-flower.html#wall-compass-flower'],
+    ['poppy', 'Poppy with cream field', 'dado-poppy-cream', 'poppy.html#wall-cream'],
+    ['dogwood', 'Dogwood, checkerboard', 'dado-dogwood-checkerboard', 'dogwood.html#wall-dogwood-checkerboard'],
+    ['geometric', 'Geometric in corn yellow', 'dado-geometric-corn', 'geometric.html#wall-geometric-corn'],
+    ['poppy', 'Poppy with green field', 'dado-poppy-green', 'poppy.html#wall-green'],
+    ['dogwood', 'Dogwood, flower and leaf', 'dado-dogwood-leaves', 'dogwood.html#wall-dogwood-leaves']
+  ], tiles: [
+    ['geometric', 'Geometric', 'geometric', 'geometric.html'],
+    ['thistle', 'Thistle', 'thistle', 'thistle.html'],
+    ['circle-rose', 'Circle Rose', 'circle-rose', 'circle-rose.html'],
+    ['leaf-flower', 'Leaf & Flower', 'leaf-flower', 'leaf-flower.html'],
+    ['poppy', 'Poppy', 'poppy', 'poppy.html'],
+    ['three-flowers', 'Three Flowers', 'three-flowers', 'three-flowers.html'],
+    ['dogwood', 'Dogwood', 'dogwood', 'dogwood.html'],
+    ['vienna-leaf', 'Vienna Leaf', 'vienna-leaf', 'vienna-leaf.html'],
+    ['compass-flower', 'Compass Flower', 'compass-flower', 'compass-flower.html']
+  ] };
+  // What this visitor has already been shown, oldest first, and the design pages they have opened (this visit only)
+  var seen = { dados: [], tiles: [], opened: [] };
+  try { seen = Object.assign(seen, JSON.parse(sessionStorage.getItem('similar') || '{}')); } catch (e) {}
+  function note(list, key) {
+    seen[list] = seen[list].filter(function (k) { return k !== key; }).concat(key);
+    try { sessionStorage.setItem('similar', JSON.stringify(seen)); } catch (e) {}
+  }
+  document.querySelectorAll('.similar').forEach(function (box) {
+    var show = box.dataset.show, own = box.dataset.design, used = [own], row = box.querySelector('.similar-row');
+    if (seen.opened.indexOf(own) < 0) note('opened', own);
+    // New ones first, in a random order. When those run out, the ones seen longest ago. Pages already opened come last.
+    lists[show].map(function (d) {
+      return { d: d, rank: (seen.opened.indexOf(d[0]) + 1) * 1000 + (seen[show].indexOf(d[2]) + 1) + Math.random() };
+    }).sort(function (x, y) { return x.rank - y.rank; }).forEach(function (o) {
+      var d = o.d;
+      if (used.length > 3 || used.indexOf(d[0]) > -1) return;
+      used.push(d[0]);
+      var a = document.createElement('a'), i = new Image(), s = document.createElement('span');
+      i.loading = 'lazy'; i.width = 720; i.height = show === 'tiles' ? 720 : 630; i.alt = ''; i.src = '../img/small-' + d[2] + '.jpg';
+      a.href = d[3]; a.dataset.key = d[2]; s.textContent = d[1];
+      a.append(i, s); row.append(a);
+    });
+    // Count a picture as seen only once it has been on the screen
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); note(show, e.target.dataset.key); } });
+      }, { threshold: 0.3 });
+      [].forEach.call(row.children, function (a) { io.observe(a); });
+    }
+  });
+})();
