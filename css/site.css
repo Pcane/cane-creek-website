@@ -257,3 +257,5 @@ footer a { text-decoration: none; }
   #kitchen .big > img, .big[id] > img[src*="kitchen-"] { aspect-ratio: 1; object-position: 50% 50%; }
 }
 .gallery .caption { font-size: 0.95rem; color: var(--mid); }
+.gallery .source-pic { width: 75%; max-width: none; margin: 20px auto 0; text-align: center; }
+.gallery .source-pic img { display: block; width: 100%; }
