@@ -199,6 +199,8 @@ footer a { text-decoration: none; }
 
 /* Design pages: small pictures that jump down to the wall views */
 .wall-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px; margin: 0 0 28px; }
+/* The Enquire button sits centred under the pair of pictures */
+.wall-links + .btn { display: table; margin-left: auto; margin-right: auto; }
 .wall-links a { text-decoration: none; }
 .wall-links img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 85%; }
 .wall-links span { display: block; margin-top: 8px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
