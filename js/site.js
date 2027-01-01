@@ -83,6 +83,7 @@
     ['poppy', 'Poppy', 'kitchen-poppy', 'poppy.html#kitchen'],
     ['circle-rose', 'Circle Rose', 'kitchen-circle-rose', 'circle-rose.html#kitchen'],
     ['compass-flower', 'Compass Flower', 'kitchen-compass-flower', 'compass-flower.html#kitchen'],
+    ['geometric', 'Geometric', 'kitchen-geometric', 'geometric.html#kitchen'],
     ['dogwood', 'Dogwood', 'kitchen-dogwood', 'dogwood.html#kitchen'],
     ['three-flowers', 'Three Flowers', 'kitchen-three-flowers', 'three-flowers.html#kitchen'],
     ['vienna-leaf', 'Vienna Leaf', 'kitchen-vienna-leaf', 'vienna-leaf.html#kitchen']

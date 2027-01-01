@@ -30,6 +30,7 @@ K={'thistle':([tiles('thistle',2.1875)],BR,CREAM,'#a89c84',2),
  'dogwood':([tiles('dogwood',2.1875)],'#178a48',PUTTY,'#d8d0c0',2),
  'compass-flower':([tiles('compass-flower',3.375)],GO,TAN,'#a89c84',2),
  'three-flowers':([tiles('three-flowers',2.1875),tiles('three-flowers',2.1875+g)],OL,SAGE,'#cfd0c2',0),
+ 'geometric':([tiles('geometric',2.1875)],'#8f5c16',GR,'#a89c84',2),
  'vienna-leaf':([tiles('vienna-leaf',2.1875),tiles('vienna-leaf',2.1875+g)],GR,'#bdbaaf','#8f8a7c',0)}
 def draw(k):
     R,liner,fc,gr,under=K[k]; hb=len(R)*g+2*1.1875
