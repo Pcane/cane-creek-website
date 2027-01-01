@@ -234,3 +234,13 @@ footer a { text-decoration: none; }
 .similar[data-show="tiles"] img { aspect-ratio: 1; }
 /* Phones: two, so they stay big enough to see */
 @media (max-width: 720px) { .similar-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .similar-row a:nth-child(3) { display: none; } .similar-row span { font-size: 1.15rem; } }
+
+/* Dados: what you need for 10 feet of wall */
+.parts { width: 100%; border-collapse: collapse; margin: 0 0 10px; font-size: 1rem; }
+.parts caption { text-align: left; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); padding-bottom: 8px; }
+.parts th { text-align: left; font-size: 0.85rem; font-weight: 400; color: var(--mid); }
+.parts th, .parts td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.parts td:nth-child(2) { white-space: nowrap; }
+.parts th:last-child, .parts td:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+.alt .parts th, .alt .parts td { border-color: #d6c9b2; }
+.dado .parts-note { font-size: 0.95rem; color: var(--mid); margin-bottom: 26px; }
