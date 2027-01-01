@@ -17,6 +17,7 @@ Last updated: Dec 31, 2026. Start here for any website work.
 - Each "Enquire" button starts the contact message with what the visitor was looking at, using `?about=` in the link.
 - Every dado has a parts list, "What you need for 10 feet of wall" (Peter's OK, Dec 31, 2026). Change rows only in `_sync/dado_parts.py` and run it; it updates both pages and the height.
 - Peter's rule (Dec 31, 2026): every tile page has the same layout; no section on one tile that the others don't have. Bathroom section was taken off Thistle; add bathrooms to every page at once, when he has real photos. Beside the tile: one big dado, no Enquire button there.
+- Geometric dado, to come back to (Peter, Dec 31, 2026): he finds the amber and green jarring and wants the dado built on the slate blue and rust brown tile (handmade-geometric-relief-tile-blue-green-rust.jpg). Three drafts in `_sync/dado-drawing/geometric-slate/`; he loves number 1, all one glaze, but thinks plain subway straight under the band is not right for this tile yet. Site left as it is until he says.
 - Order on a tile page (Peter, Dec 31, 2026): tile, big dado, Similar dados, kitchen, Similar kitchens, field tile, Similar tiles. Pictures: `_sync/rooms.py`. All nine tiles have a kitchen.
 - Field tile, Dados & Wall Panels, Kitchens, Thank you.
 
