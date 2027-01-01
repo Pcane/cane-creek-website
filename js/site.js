@@ -115,3 +115,9 @@
     }
   });
 })();
+
+// Contact form: "Enquire" buttons put the tile or dado in the address (?about=...), and it starts the message
+(function () {
+  var box = document.getElementById('f-msg'), about = new URLSearchParams(location.search).get('about');
+  if (box && about && !box.value) box.value = "I'm interested in " + about.slice(0, 80) + '.\n\n';
+})();
