@@ -18,6 +18,7 @@ D = {
  'dogwood-leaves': ('dogwood','wall-dogwood-leaves',[('Cream cap','2 × 6',1),('Dogwood','6 × 6',1),('Dogwood leaf','6 × 6',1),('Green liner','1 × 6',1),('Putty field','3 × 6',4),('Cream base','6 × 6',1)]),
  'dogwood-checkerboard': ('dogwood','wall-dogwood-checkerboard',[('Dogwood','6 × 6',1),('Green','6 × 6',1),('Putty field','3 × 6',4),('Cream base','6 × 6',1)]),
  'vienna-leaf': ('vienna-leaf','wall-vienna-leaf',[('Dark green cap','2 × 6',1),('Upper leaf, left and right','6 × 6',1),('Lower leaf, left and right','6 × 6',1),('Trunk, left and right','6 × 6',2),('Base, left and right','6 × 6',1)]),
+ 'jonquil': ('jonquil','wall-jonquil',[('Green cap','2 × 6',1),('Jonquil','6 × 6',1),('Blue liner','1 × 6',1),('Gold field','3 × 6',6),('Green base','6 × 6',1)]),
  'compass-flower': ('compass-flower','wall-compass-flower',[('Dark green cap','2 × 6',1),('Compass Flower','6 × 6',1),('Gold liner','1 × 6',3),('Tan field','3 × 6',6),('Dark green base','3 × 6',1)]),
 }
 def height(lines):  # a tuple means "this many per tile, sharing another row", so it adds no height

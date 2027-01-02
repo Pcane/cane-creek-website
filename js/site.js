@@ -71,6 +71,7 @@
     ['leaf-flower', 'Leaf & Flower', 'dado-leaf-flower', 'leaf-flower.html#dado'],
     ['three-flowers', 'Three Flowers', 'dado-three-flowers', 'three-flowers.html#wall-three-flowers'],
     ['geometric', 'Geometric', 'dado-geometric', 'geometric.html#wall-geometric'],
+    ['jonquil', 'Jonquil', 'dado-jonquil', 'jonquil.html#wall-jonquil'],
     ['compass-flower', 'Compass Flower', 'dado-compass-flower', 'compass-flower.html#wall-compass-flower'],
     ['poppy', 'Poppy with cream field', 'dado-poppy-cream', 'poppy.html#wall-cream'],
     ['dogwood', 'Dogwood, checkerboard', 'dado-dogwood-checkerboard', 'dogwood.html#wall-dogwood-checkerboard'],
@@ -82,6 +83,7 @@
     ['thistle', 'Thistle', 'kitchen-thistle', 'thistle.html#kitchen'],
     ['poppy', 'Poppy', 'kitchen-poppy', 'poppy.html#kitchen'],
     ['circle-rose', 'Circle Rose', 'kitchen-circle-rose', 'circle-rose.html#kitchen'],
+    ['jonquil', 'Jonquil', 'kitchen-jonquil', 'jonquil.html#kitchen'],
     ['compass-flower', 'Compass Flower', 'kitchen-compass-flower', 'compass-flower.html#kitchen'],
     ['geometric', 'Geometric', 'kitchen-geometric', 'geometric.html#kitchen'],
     ['dogwood', 'Dogwood', 'kitchen-dogwood', 'dogwood.html#kitchen'],
@@ -96,6 +98,7 @@
     ['three-flowers', 'Three Flowers', 'three-flowers', 'three-flowers.html'],
     ['dogwood', 'Dogwood', 'dogwood', 'dogwood.html'],
     ['vienna-leaf', 'Vienna Leaf', 'vienna-leaf', 'vienna-leaf.html'],
+    ['jonquil', 'Jonquil', 'jonquil', 'jonquil.html'],
     ['compass-flower', 'Compass Flower', 'compass-flower', 'compass-flower.html']
   ] };
   // What this visitor has already been shown, oldest first, and the design pages they have opened (this visit only)
